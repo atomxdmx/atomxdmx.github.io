@@ -13,7 +13,7 @@
   <meta property="og:description" content="Учусь создавать красивые и действительно рабочие сайты.">
   <meta property="og:url" content="https://atomxdmx.github.io/">
   <title>Дмитрий — начинающий веб-разработчик · atomxdmx</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -25,13 +25,15 @@
       <nav class="nav" aria-label="Основная навигация">
         <a href="#about">Обо мне</a><a href="#work">Работы</a><a href="#contact">Контакты</a>
       </nav>
-      <details class="contact-menu">
-        <summary>Связаться <span aria-hidden="true">↗</span></summary>
-        <div class="menu-panel">
+      <div class="contact-menu">
+        <button class="contact-toggle" type="button" aria-expanded="false" aria-controls="contact-popover">
+          Связаться <span class="contact-arrow" aria-hidden="true">↗</span>
+        </button>
+        <div class="menu-panel" id="contact-popover" hidden>
           <a href="mailto:Latutadimagame@gmail.com">Почта <span>↗</span></a>
           <a href="https://t.me/atomxdmx" target="_blank" rel="noopener noreferrer">Telegram <span>↗</span></a>
         </div>
-      </details>
+      </div>
     </header>
 
     <main id="top">
