@@ -13,8 +13,8 @@
   <meta property="og:description" content="Учусь создавать понятные и рабочие сайты.">
   <meta property="og:url" content="https://atomxdmx.github.io/">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="script.js?v=3" defer></script>
   <title>Дмитрий, веб-разработка</title>
 </head>
 <body>
@@ -64,25 +64,30 @@
             <p class="hero-note">Начинающий веб-разработчик</p>
           </div>
 
-          <section class="code-stage" aria-label="Интерактивный фрагмент сайта" data-reveal>
-            <div class="code-heading">
-              <span class="code-file">about.js</span>
-              <span class="code-caption">Фрагмент портфолио</span>
+          <section class="terminal-card" aria-label="Интерактивное досье разработчика" data-reveal>
+            <div class="terminal-card-head">
+              <span class="terminal-card-mark" aria-hidden="true">⌘</span>
+              <div>
+                <p class="terminal-card-kicker">Досье · 001</p>
+                <p class="terminal-card-title">Профиль разработчика</p>
+              </div>
+              <span class="terminal-live"><i aria-hidden="true"></i> Готов</span>
             </div>
-            <div class="code-tabs" role="group" aria-label="Выбрать фрагмент кода">
-              <button class="code-tab is-selected" type="button" aria-pressed="true" aria-controls="code-profile" data-code-tab="profile">Профиль</button>
-              <button class="code-tab" type="button" aria-pressed="false" aria-controls="code-page" data-code-tab="page">Страница</button>
+            <div class="terminal-visual" aria-hidden="true">
+              <span class="terminal-orbit terminal-orbit-outer"></span>
+              <span class="terminal-orbit terminal-orbit-inner"></span>
+              <span class="terminal-orbit terminal-orbit-core">DM</span>
+              <span class="terminal-coordinate">55°45' N<br>37°37' E</span>
+              <span class="terminal-grid-label">Atom · 01</span>
             </div>
-            <div class="code-panel" id="code-profile" data-code-panel="profile">
-              <pre><code><span class="code-row"><span class="code-key">const</span> me = {</span><span class="code-row code-indent"><span class="code-prop">name</span>: <span class="code-value">"Дмитрий"</span>,</span><span class="code-row code-indent"><span class="code-prop">learning</span>: [<span class="code-value">"HTML"</span>, <span class="code-value">"CSS"</span>],</span><span class="code-row code-indent"><span class="code-prop">focus</span>: <span class="code-value">"понятные сайты"</span></span><span class="code-row">};</span></code></pre>
+            <div class="terminal-card-copy">
+              <span class="terminal-command"><i>$</i> open profile.exe</span>
+              <p>Открой терминал и посмотри, чему я сейчас учусь.</p>
             </div>
-            <div class="code-panel" id="code-page" data-code-panel="page" hidden>
-              <pre><code><span class="code-row"><span class="code-tag">&lt;h1&gt;</span>Привет, я Дмитрий.<span class="code-tag">&lt;/h1&gt;</span></span><span class="code-row"><span class="code-tag">&lt;p&gt;</span></span><span class="code-row code-indent">Учусь создавать сайты,</span><span class="code-row code-indent">удобные на телефоне.</span><span class="code-row"><span class="code-tag">&lt;/p&gt;</span></span></code></pre>
-            </div>
-            <div class="code-foot">
-              <span>Мой фокус</span>
-              <strong>Учусь собирать сайты</strong>
-            </div>
+            <button class="button terminal-launch" id="terminal-launch" type="button" aria-haspopup="dialog" aria-controls="profile-console">
+              <span>Запустить консоль</span><span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <span class="terminal-card-foot">Нажми, чтобы открыть профиль</span>
           </section>
         </div>
       </section>
@@ -152,6 +157,35 @@
         <a class="footer-top" href="#top"><span>Наверх</span><span aria-hidden="true">↑</span></a>
       </div>
     </footer>
+
+    <dialog class="profile-console" id="profile-console" aria-labelledby="console-title" aria-describedby="console-description">
+      <div class="console-frame">
+        <div class="console-header">
+          <span class="console-brand-mark" aria-hidden="true">&gt;_</span>
+          <span class="console-filename">profile://dmitry</span>
+          <button class="console-close" type="button" aria-label="Закрыть консоль"><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="console-body">
+          <div class="console-meta">
+            <span>Сеанс · 001</span>
+            <span class="console-online"><i aria-hidden="true"></i> В сети</span>
+          </div>
+          <div class="console-intro">
+            <h2 id="console-title">Дмитрий.</h2>
+            <span class="console-eyebrow">Начинающий веб-разработчик</span>
+            <p>Не готовое резюме. Просто мой путь в веб-разработке, сейчас.</p>
+          </div>
+          <div class="console-output-wrap">
+            <div class="console-output-label"><span>Записи сеанса</span><span>ru · UTF-8</span></div>
+            <pre class="console-output" aria-live="off"><span id="console-text"></span><span class="console-cursor" aria-hidden="true">▋</span></pre>
+          </div>
+        </div>
+        <div class="console-statusbar">
+          <span>profile.exe</span><span><i>Esc или ×</i> · закрыть</span>
+        </div>
+      </div>
+      <p class="visually-hidden" id="console-description">Здесь Дмитрий рассказывает о своём обучении, интересе к разметке и стилям сайтов и первых проектах.</p>
+    </dialog>
   </div>
 </body>
 </html>

@@ -49,29 +49,111 @@ if (menu) {
   });
 }
 
-const codeTabs = [...document.querySelectorAll("[data-code-tab]")];
-const codePanels = [...document.querySelectorAll("[data-code-panel]")];
-codeTabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    const target = document.getElementById(tab.getAttribute("aria-controls"));
-    if (!target || !target.hidden) return;
+const profileConsole = document.querySelector("#profile-console");
+const launchConsole = document.querySelector("#terminal-launch");
+if (profileConsole && launchConsole) {
+  const consoleText = profileConsole.querySelector("#console-text");
+  const consoleClose = profileConsole.querySelector(".console-close");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const profileScript = [
+    "$ whoami",
+    "Дмитрий — начинающий веб-разработчик",
+    "",
+    "$ cat about.txt",
+    "Учусь создавать красивые и действительно рабочие сайты.",
+    "Изучаю HTML и CSS, проверяю, чтобы страницы были удобны на телефоне.",
+    "",
+    "$ ls ~/projects",
+    "Пока пусто — собираю свой первый проект.",
+    "",
+    "$ echo $NEXT",
+    "Больше практики. Больше готовых работ."
+  ].join("\n");
+  let typingTimer;
+  let erasingTimer;
+  let closingTimer;
+  let isClosing = false;
 
-    codeTabs.forEach((item) => {
-      const selected = item === tab;
-      item.classList.toggle("is-selected", selected);
-      item.setAttribute("aria-pressed", String(selected));
-    });
+  const clearConsoleTimers = () => {
+    window.clearTimeout(typingTimer);
+    window.clearTimeout(erasingTimer);
+    window.clearTimeout(closingTimer);
+  };
 
-    codePanels.forEach((panel) => {
-      panel.hidden = panel !== target;
-      panel.classList.remove("is-entering");
-    });
+  const typeProfile = () => {
+    let position = 0;
+    const typeNext = () => {
+      if (position >= profileScript.length || isClosing) return;
+      const character = profileScript[position++];
+      consoleText.textContent += character;
+      const delay = character === "\n" ? 110 : character === " " ? 7 : 13;
+      typingTimer = window.setTimeout(typeNext, delay);
+    };
 
-    target.hidden = false;
-    target.classList.add("is-entering");
-    window.requestAnimationFrame(() => target.classList.remove("is-entering"));
+    if (reduceMotion) {
+      consoleText.textContent = profileScript;
+      return;
+    }
+    typeNext();
+  };
+
+  const finishClose = () => {
+    profileConsole.classList.remove("is-visible");
+    closingTimer = window.setTimeout(() => {
+      if (profileConsole.open) profileConsole.close();
+    }, reduceMotion ? 180 : 660);
+  };
+
+  const eraseProfile = () => {
+    const eraseNext = () => {
+      const visibleText = consoleText.textContent;
+      if (!visibleText.length) {
+        finishClose();
+        return;
+      }
+      consoleText.textContent = visibleText.slice(0, Math.max(0, visibleText.length - 4));
+      erasingTimer = window.setTimeout(eraseNext, reduceMotion ? 0 : 11);
+    };
+
+    eraseNext();
+  };
+
+  const closeProfileConsole = () => {
+    if (!profileConsole.open || isClosing) return;
+    isClosing = true;
+    window.clearTimeout(typingTimer);
+    consoleClose.disabled = true;
+    eraseProfile();
+  };
+
+  launchConsole.addEventListener("click", () => {
+    if (profileConsole.open) return;
+    clearConsoleTimers();
+    isClosing = false;
+    consoleText.textContent = "";
+    profileConsole.showModal();
+    window.requestAnimationFrame(() => profileConsole.classList.add("is-visible"));
+    consoleClose.focus({ preventScroll: true });
+    typingTimer = window.setTimeout(typeProfile, reduceMotion ? 0 : 520);
   });
-});
+
+  consoleClose.addEventListener("click", closeProfileConsole);
+  profileConsole.addEventListener("click", (event) => {
+    if (event.target === profileConsole) closeProfileConsole();
+  });
+  profileConsole.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeProfileConsole();
+  });
+  profileConsole.addEventListener("close", () => {
+    clearConsoleTimers();
+    profileConsole.classList.remove("is-visible");
+    consoleText.textContent = "";
+    consoleClose.disabled = false;
+    isClosing = false;
+    launchConsole.focus({ preventScroll: true });
+  });
+}
 
 const revealItems = document.querySelectorAll("[data-reveal]");
 if ("IntersectionObserver" in window) {
