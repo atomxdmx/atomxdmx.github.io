@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f3ec">
-  <meta name="description" content="Портфолио atomxdmx — Дмитрий. Учусь создавать понятные и аккуратные сайты.">
+  <meta name="theme-color" content="#080b09">
+  <meta name="description" content="Портфолио atomxdmx — Дмитрий. Учусь создавать красивые и действительно рабочие сайты.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; upgrade-insecure-requests">
   <link rel="canonical" href="https://atomxdmx.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Дмитрий — веб-разработка">
-  <meta property="og:description" content="Учусь создавать понятные и аккуратные сайты.">
+  <meta property="og:title" content="Дмитрий — начинающий веб-разработчик">
+  <meta property="og:description" content="Учусь создавать красивые и действительно рабочие сайты.">
   <meta property="og:url" content="https://atomxdmx.github.io/">
-  <title>Дмитрий — веб-разработка · atomxdmx</title>
+  <title>Дмитрий — начинающий веб-разработчик · atomxdmx</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -20,16 +20,13 @@
   <div class="page">
     <header class="header">
       <a class="brand" href="#top" aria-label="Дмитрий — на главную">
-        <span class="brand-mark">д.</span>
-        <span class="brand-name">Дмитрий <small>веб-разработка</small></span>
+        <span class="brand-mark">d</span><span>Дмитрий</span>
       </a>
-      <nav class="nav" aria-label="Навигация">
-        <a href="#about">Обо мне</a>
-        <a href="#work">Работы</a>
-        <a href="#contact">Контакты</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#about">Обо мне</a><a href="#work">Работы</a><a href="#contact">Контакты</a>
       </nav>
       <details class="contact-menu">
-        <summary>Написать мне <span aria-hidden="true">↗</span></summary>
+        <summary>Связаться <span aria-hidden="true">↗</span></summary>
         <div class="menu-panel">
           <a href="mailto:Latutadimagame@gmail.com">Почта <span>↗</span></a>
           <a href="https://t.me/atomxdmx" target="_blank" rel="noopener noreferrer">Telegram <span>↗</span></a>
@@ -38,63 +35,67 @@
     </header>
 
     <main id="top">
-      <section class="intro">
-        <div class="intro-copy">
-          <p class="kicker"><span class="kicker-dot"></span>ПОРТФОЛИО · @atomxdmx</p>
-          <h1>Привет,<br>я Дмитрий<span class="period">.</span></h1>
-          <p class="lead">Учусь делать сайты — от первого наброска до аккуратной версии для телефона.</p>
-          <div class="intro-links">
-            <a class="button" href="#work">Что я делаю <span aria-hidden="true">↓</span></a>
-            <a class="quiet-link" href="https://github.com/atomxdmx" target="_blank" rel="noopener noreferrer">Мой GitHub ↗</a>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="green-dot"></span>ПОРТФОЛИО · @atomxdmx</p>
+          <h1>Привет, я<br><span>Дмитрий.</span></h1>
+          <p class="lead">Учусь создавать красивые и действительно рабочие сайты — понятные людям и удобные на телефоне.</p>
+          <div class="hero-actions">
+            <a class="button" href="#work">Посмотреть работы <span aria-hidden="true">↓</span></a>
+            <a class="secondary-link" href="https://github.com/atomxdmx" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
+          <p class="hero-caption">Начинающий веб-разработчик</p>
         </div>
-        <aside class="note" aria-label="Над чем я сейчас работаю">
-          <span class="note-label">СЕЙЧАС</span>
-          <p>Осваиваю основы веба и собираю первые проекты.</p>
-          <div class="note-bottom"><span>HTML</span><span>CSS</span><span>практика</span></div>
+
+        <aside class="terminal" aria-label="Коротко обо мне">
+          <div class="terminal-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>about-me.txt</span></div>
+          <div class="terminal-content">
+            <p class="comment">// сейчас</p>
+            <p><span class="key">const</span> me = {</p>
+            <div class="indent">
+              <p><span class="property">name</span>: <span class="value">"Дмитрий"</span>,</p>
+              <p><span class="property">focus</span>: <span class="value">"веб-разработка"</span>,</p>
+              <p><span class="property">learning</span>: <span class="value">"HTML и CSS"</span></p>
+            </div>
+            <p>};</p>
+            <div class="terminal-foot"><span>✓</span> Дальше — больше практики</div>
+          </div>
         </aside>
-        <span class="side-note" aria-hidden="true">ЛИЧНАЯ СТРАНИЦА · 2026</span>
       </section>
 
-      <section class="section about" id="about">
-        <div class="section-heading"><span class="section-no">01</span><h2>Обо мне</h2></div>
-        <div class="section-body">
-          <p class="about-lead">Мне нравится превращать простые идеи в страницы, которыми удобно пользоваться.</p>
-          <div class="about-copy">
-            <p>Я только начинаю путь в веб-разработке. Сейчас изучаю HTML и CSS, учусь продумывать структуру и проверять, как сайт выглядит на разных экранах.</p>
-            <p>Хочу набираться практики, внимательно относиться к деталям и постепенно пополнять это портфолио реальными работами.</p>
+      <section class="section" id="about">
+        <div class="section-title"><span>01</span><h2>Обо мне</h2></div>
+        <div class="two-col">
+          <p class="statement">Я в начале пути и постепенно учусь превращать идеи в готовые страницы.</p>
+          <div class="body-copy">
+            <p>Изучаю HTML и CSS, разбираюсь в структуре сайтов и проверяю, чтобы всё аккуратно выглядело на разных экранах.</p>
+            <p>Хочу больше практиковаться и добавлять сюда настоящие проекты по мере того, как буду их делать.</p>
           </div>
         </div>
       </section>
 
-      <section class="section work" id="work">
-        <div class="section-heading"><span class="section-no">02</span><h2>Работы</h2></div>
+      <section class="section" id="work">
+        <div class="section-title"><span>02</span><h2>Работы</h2></div>
         <div class="work-card">
-          <span class="work-index">ПОРТФОЛИО ПОПОЛНЯЕТСЯ</span>
-          <h3>Скоро здесь появится мой первый проект.</h3>
-          <p>Пока учусь и пробую разные идеи. Когда будет что показать, добавлю сюда описание и ссылку.</p>
-          <span class="work-mark" aria-hidden="true">↘</span>
+          <span class="work-label">ПОРТФОЛИО ПОПОЛНЯЕТСЯ</span>
+          <h3>Первый проект появится здесь.</h3>
+          <p>Пока учусь и пробую. Когда будет готова работа, добавлю короткое описание и ссылку.</p>
         </div>
       </section>
 
-      <section class="section contact" id="contact">
-        <div class="section-heading"><span class="section-no">03</span><h2>На связи</h2></div>
+      <section class="section contact-section" id="contact">
+        <div class="section-title"><span>03</span><h2>Контакты</h2></div>
         <div class="contact-row">
-          <p>Есть идея или вопрос? Напиши — отвечу, когда буду онлайн.</p>
+          <p>Есть вопрос или идея? Напиши мне.</p>
           <div class="contact-list">
-            <a href="mailto:Latutadimagame@gmail.com"><span>Почта</span><strong>Latutadimagame@gmail.com</strong><span class="out">↗</span></a>
-            <a href="https://t.me/atomxdmx" target="_blank" rel="noopener noreferrer"><span>Telegram</span><strong>@atomxdmx</strong><span class="out">↗</span></a>
-            <a href="https://github.com/atomxdmx" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>github.com/atomxdmx</strong><span class="out">↗</span></a>
+            <a href="mailto:Latutadimagame@gmail.com"><span>Почта</span><strong>Latutadimagame@gmail.com</strong><span>↗</span></a>
+            <a href="https://t.me/atomxdmx" target="_blank" rel="noopener noreferrer"><span>Telegram</span><strong>@atomxdmx</strong><span>↗</span></a>
+            <a href="https://github.com/atomxdmx" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>github.com/atomxdmx</strong><span>↗</span></a>
           </div>
         </div>
       </section>
     </main>
-
-    <footer class="footer">
-      <a class="brand" href="#top"><span class="brand-mark">д.</span><span class="brand-name">Дмитрий <small>atomxdmx</small></span></a>
-      <span>Сделано своими руками, шаг за шагом.</span>
-      <a href="#top">Наверх ↑</a>
-    </footer>
+    <footer class="footer"><a class="brand" href="#top"><span class="brand-mark">d</span><span>Дмитрий</span></a><span>Собираю портфолио шаг за шагом.</span><a href="#top">Наверх ↑</a></footer>
   </div>
 </body>
 </html>
