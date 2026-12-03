@@ -372,6 +372,8 @@ if (buildCanvas) {
     let visible = false;
     let frame = 0;
     let stopPointerTimer;
+    let autoWaveTimer;
+    let hasEntered = false;
     let pointer = { x: -1000, y: -1000, active: false };
 
     const requestDraw = () => {
@@ -391,6 +393,17 @@ if (buildCanvas) {
         for (let x = spacing / 2; x < width; x += spacing) points.push({ x, y, dx: 0, dy: 0, vx: 0, vy: 0 });
       }
       requestDraw();
+    };
+    const scheduleAutoWave = () => {
+      window.clearTimeout(autoWaveTimer);
+      if (!visible || document.hidden || reduceMotion.matches) return;
+      autoWaveTimer = window.setTimeout(() => {
+        if (!visible || document.hidden || reduceMotion.matches) return;
+        waves.push({ x: width * .76, y: height * .48, started: performance.now() });
+        if (waves.length > 2) waves.shift();
+        requestDraw();
+        scheduleAutoWave();
+      }, 3600);
     };
     const draw = (time) => {
       frame = 0;
@@ -471,14 +484,51 @@ if (buildCanvas) {
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
         visible = entries[0].isIntersecting;
-        if (visible) requestDraw();
-        else if (frame) { cancelAnimationFrame(frame); frame = 0; }
+        if (visible) {
+          if (!hasEntered && !reduceMotion.matches) {
+            hasEntered = true;
+            waves.push({ x: width * .76, y: height * .48, started: performance.now() });
+          }
+          requestDraw();
+          scheduleAutoWave();
+        } else {
+          window.clearTimeout(autoWaveTimer);
+          if (frame) { cancelAnimationFrame(frame); frame = 0; }
+        }
       }, { rootMargin: "80px" });
       observer.observe(buildCard);
-    } else { visible = true; }
+    } else {
+      visible = true;
+      if (!reduceMotion.matches) {
+        hasEntered = true;
+        waves.push({ x: width * .76, y: height * .48, started: performance.now() });
+        scheduleAutoWave();
+      }
+    }
     if ("ResizeObserver" in window) new ResizeObserver(resize).observe(buildCard);
     else window.addEventListener("resize", resize, { passive: true });
-    document.addEventListener("visibilitychange", requestDraw);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        window.clearTimeout(autoWaveTimer);
+        pointer.active = false;
+        waves = [];
+        if (frame) { cancelAnimationFrame(frame); frame = 0; }
+      } else {
+        requestDraw();
+        scheduleAutoWave();
+      }
+    });
+    reduceMotion.addEventListener("change", () => {
+      if (reduceMotion.matches) {
+        window.clearTimeout(autoWaveTimer);
+        pointer.active = false;
+        waves = [];
+        points.forEach((point) => { point.dx = 0; point.dy = 0; point.vx = 0; point.vy = 0; });
+      } else {
+        scheduleAutoWave();
+      }
+      requestDraw();
+    });
     resize();
   }
 }
