@@ -48,6 +48,7 @@ if (profileDialog && launchConsole) {
   const output = profileDialog.querySelector("#console-text");
   const screen = profileDialog.querySelector("#terminal-screen");
   const status = profileDialog.querySelector("#terminal-status");
+  const dialogTitle = profileDialog.querySelector("#console-tab-title");
   const closeButtons = profileDialog.querySelectorAll(".console-close");
   const lines = [
     "Microsoft Windows [Version 10.0.26200.9168]",
@@ -113,6 +114,7 @@ if (profileDialog && launchConsole) {
     mode = "typing";
     status.textContent = "Печатаю профиль…";
     profileDialog.showModal();
+    dialogTitle?.focus({ preventScroll: true });
     requestAnimationFrame(() => profileDialog.classList.add("is-visible"));
     typeTimer = window.setTimeout(typeNext, 240);
   };
