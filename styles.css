@@ -492,11 +492,11 @@ p { text-wrap: pretty; }
 .console-path span { padding-left: var(--space-sm); color: var(--color-ink-2); }
 .console-output {
   min-height: 220px;
-  max-height: 46vh;
+  max-height: 54vh;
   margin: var(--space-lg) 0 0;
   overflow: auto;
   color: var(--color-terminal);
-  font: 400 14px/1.9 var(--font-mono);
+  font: 400 13px/1.8 var(--font-mono);
   font-stretch: var(--font-stretch-body);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
