@@ -449,7 +449,7 @@ if (buildCanvas) {
         point.dy += point.vy;
         if (Math.abs(point.dx) > .08 || Math.abs(point.dy) > .08 || Math.abs(point.vx) > .08 || Math.abs(point.vy) > .08) moving = true;
         context.beginPath();
-        context.fillStyle = `rgba(145, 170, 125, ${.18 + glow * .65})`;
+        context.fillStyle = `rgba(194, 198, 194, ${.18 + glow * .65})`;
         context.arc(point.x + point.dx + waveX, point.y + point.dy + waveY, 1.1 + glow * 1.5, 0, Math.PI * 2);
         context.fill();
       });
