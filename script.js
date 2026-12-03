@@ -43,6 +43,7 @@ const launchConsole = document.querySelector("#terminal-launch");
 const closeConsoleButton = document.querySelector("#console-close");
 if (profileDialog && launchConsole) {
   const consoleText = profileDialog.querySelector("#console-text");
+  const consoleOutput = profileDialog.querySelector(".console-output");
   const consoleStatus = profileDialog.querySelector("#terminal-status");
   const profileLines = [
     "whoami",
@@ -86,6 +87,7 @@ if (profileDialog && launchConsole) {
     }
     const character = profileOutput[cursor++];
     consoleText.textContent += character;
+    consoleOutput.scrollTop = consoleOutput.scrollHeight;
     typingTimer = window.setTimeout(typeNext, character === "\n" ? 110 : 16);
   };
 
