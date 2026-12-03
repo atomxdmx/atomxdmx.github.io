@@ -67,7 +67,7 @@
   --text-lead: 18px;
   --text-title: 24px;
   --text-section: 48px;
-  --text-display: 86px;
+  --text-display: clamp(54px, 6vw, 84px);
   --radius-card: 0px;
   --dur-micro: 160ms;
   --dur-short: 280ms;
@@ -514,7 +514,7 @@ p { text-wrap: pretty; }
 .js .hero-copy { transition-delay: 60ms; }
 .js .terminal-launcher { transition-delay: 180ms; }
 @media (max-width: 960px) {
-  :root { --gutter: 32px; --gap-columns: 40px; --text-display: 72px; --text-section: 40px; }
+  :root { --gutter: 32px; --gap-columns: 40px; --text-display: clamp(52px, 6.1vw, 64px); --text-section: 40px; }
   .hero { min-height: min(740px, calc(100svh - var(--nav-height))); }
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: var(--space-xl); }
   .terminal-launcher { padding: var(--space-lg); }
@@ -570,7 +570,7 @@ p { text-wrap: pretty; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .matrix-canvas { display: none; }
+  .matrix-canvas { opacity: .48; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .menu-panel, .console-dialog, .console-dialog::backdrop {
     transition-duration: 1ms;

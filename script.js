@@ -190,6 +190,20 @@ if (matrixCanvas) {
       char: Math.floor(Math.random() * glyphs.length)
     }));
     matrixContext.clearRect(0, 0, matrixWidth, matrixHeight);
+    if (reduceMotion.matches) {
+      matrixContext.fillStyle = trailColor;
+      matrixContext.fillRect(0, 0, matrixWidth, matrixHeight);
+      columns.forEach((column, index) => {
+        const x = index * fontSize * 1.4;
+        const head = Math.random() * (matrixHeight / fontSize);
+        for (let tail = 0; tail < 7; tail += 1) {
+          const y = (head - tail) * fontSize;
+          if (y < 0 || y > matrixHeight) continue;
+          matrixContext.fillStyle = tail === 0 ? headColor : glyphColor;
+          matrixContext.fillText(glyphs[(column.char + tail) % glyphs.length], x, y);
+        }
+      });
+    }
   };
 
   const drawMatrix = (time) => {
