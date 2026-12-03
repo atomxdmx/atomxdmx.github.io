@@ -3,20 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b08">
-  <meta name="description" content="Дмитрий, начинающий веб-разработчик. Учусь создавать понятные и рабочие сайты.">
+  <meta name="theme-color" content="#090d0a">
+  <meta name="description" content="Дмитрий Латута: начинающий веб-разработчик. Учусь создавать понятные и рабочие сайты.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; upgrade-insecure-requests">
   <link rel="canonical" href="https://atomxdmx.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Дмитрий, веб-разработка">
+  <meta property="og:title" content="Дмитрий Латута | веб-разработка">
   <meta property="og:description" content="Учусь создавать понятные и рабочие сайты.">
   <meta property="og:url" content="https://atomxdmx.github.io/">
   <link rel="preload" href="fonts/ibm-plex/plex-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/ibm-plex/plex-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=13">
-  <script src="script.js?v=8" defer></script>
-  <title>Дмитрий: веб-разработка</title>
+  <link rel="stylesheet" href="styles.css?v=16">
+  <script src="script.js?v=11" defer></script>
+  <title>Дмитрий Латута | веб-разработка</title>
 </head>
 <body>
   <div class="page-shell">
@@ -27,22 +26,17 @@
           <span class="brand-name">Дмитрий</span>
         </a>
         <nav class="main-nav" aria-label="Основная навигация">
-          <a href="#about">Обо мне</a>
-          <a href="#work">Работы</a>
+          <a href="#about">Путь</a>
+          <a href="#work">Проект</a>
           <a href="#contact">Контакты</a>
         </nav>
         <div class="contact-menu">
           <button class="contact-toggle" type="button" aria-expanded="false" aria-controls="contact-popover">
-            <span>Написать</span>
-            <span class="arrow-mark" aria-hidden="true">↗</span>
+            <span>Связаться</span><span class="arrow-mark" aria-hidden="true">↗</span>
           </button>
           <div class="menu-panel" id="contact-popover" hidden>
-            <a href="mailto:Latutadimagame@gmail.com">
-              <span>Почта</span><span class="arrow-mark" aria-hidden="true">↗</span>
-            </a>
-            <a href="https://t.me/atomxdmx" target="_blank" rel="noopener noreferrer">
-              <span>Telegram</span><span class="arrow-mark" aria-hidden="true">↗</span>
-            </a>
+            <a href="mailto:Latutadimagame@gmail.com"><span>Почта</span><span class="arrow-mark" aria-hidden="true">↗</span></a>
+            <a href="https://t.me/atomxdmx" target="_blank" rel="noopener noreferrer"><span>Telegram</span><span class="arrow-mark" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -50,60 +44,63 @@
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
-        <canvas class="matrix-canvas" id="matrix-field" aria-hidden="true"></canvas>
-        <div class="container hero-grid">
-          <div class="hero-copy" data-reveal>
-            <h1 id="hero-title"><span>Привет,</span><span class="hero-name">я Дмитрий.</span></h1>
-            <p class="hero-lead">Учусь создавать красивые и рабочие сайты, понятные людям и удобные на телефоне.</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#work">
-                <span>Посмотреть работы</span><span class="button-arrow" aria-hidden="true">↓</span>
-              </a>
-              <a class="text-link" href="https://github.com/atomxdmx" target="_blank" rel="noopener noreferrer">
-                <span>Мой GitHub</span><span class="arrow-mark" aria-hidden="true">↗</span>
-              </a>
+        <div class="container hero-layout">
+          <div class="hero-opening">
+            <div class="hero-title-wrap" data-reveal>
+              <h1 id="hero-title"><span class="hero-intro">Привет, я</span><span class="hero-name"><span class="tech-text" data-tech-text><span class="tech-fallback" aria-hidden="true">Дмитрий</span><canvas class="tech-canvas" aria-hidden="true"></canvas></span><span class="hero-surname" aria-hidden="true">Латута</span><span class="visually-hidden">Дмитрий Латута</span></span></h1>
+            </div>
+            <div class="hero-note" data-reveal>
+              <p>Я только начинаю разбираться во фронтенде. Сейчас учусь верстать так, чтобы страница не разваливалась на телефоне и работала без сюрпризов.</p>
+              <a class="button button-primary" href="#work"><span>Посмотреть работу</span><span class="button-arrow" aria-hidden="true">↓</span></a>
             </div>
           </div>
 
-          <div class="terminal-launcher" data-reveal>
-            <div class="terminal-preview-titlebar" aria-hidden="true">
-              <div class="terminal-preview-tab">
-                <svg class="cmd-icon" viewBox="0 0 16 16" focusable="false">
-                  <path d="M2 3.25h12v9.5H2zM4.25 6l2 1.5-2 1.5M7.5 9h3.25" />
-                </svg>
-                <span>Командная строка</span>
-                <span class="preview-tab-close">×</span>
+          <div class="console-stage" data-reveal>
+            <div class="terminal-launcher">
+              <div class="terminal-preview-titlebar" aria-hidden="true">
+                <div class="terminal-preview-tab">
+                  <svg class="cmd-icon" viewBox="0 0 16 16" focusable="false"><path d="M2 3.25h12v9.5H2zM4.25 6l2 1.5-2 1.5M7.5 9h3.25" /></svg>
+                  <span>Командная строка</span><span class="preview-tab-close">×</span>
+                </div>
+                <span class="preview-window-action"><span class="window-minimize"></span></span><span class="preview-window-action">□</span><span class="preview-window-action">×</span>
               </div>
-              <span class="preview-window-action"><span class="window-minimize"></span></span><span class="preview-window-action">□</span><span class="preview-window-action">×</span>
-            </div>
-            <pre class="terminal-preview-screen" aria-hidden="true">Microsoft Windows [Version 10.0.26200.9168]
+              <pre class="terminal-preview-screen" aria-hidden="true">Microsoft Windows [Version 10.0.26200.9168]
 (c) Microsoft Corporation. All rights reserved.
 
-C:\Users\Dmitry&gt;</pre>
-            <div class="terminal-launcher-footer">
-              <span class="terminal-preview-caption">Профиль Дмитрия · командная строка</span>
-              <button class="terminal-trigger" id="terminal-launch" type="button" aria-haspopup="dialog">
-                <span id="terminal-launch-label">Открыть профиль</span><span class="button-arrow" aria-hidden="true">↵</span>
-              </button>
+C:\Users\Latut&gt; whoami
+Начинающий фронтендер, который любит чистый код.</pre>
+              <div class="terminal-launcher-footer">
+                <span class="terminal-preview-caption">Профиль Дмитрия. Честно и без лишнего.</span>
+                <button class="terminal-trigger" id="terminal-launch" type="button" aria-haspopup="dialog"><span id="terminal-launch-label">C:\Users\Latut&gt; open-profile</span><span class="button-arrow" aria-hidden="true">↵</span></button>
+              </div>
             </div>
+            <span class="console-stage-note">Нажми команду, чтобы открыть профиль</span>
           </div>
+          <div class="hero-index" aria-hidden="true"><span>01</span><span></span><span>с чего всё началось</span></div>
         </div>
       </section>
 
-      <section class="section interaction-section" aria-labelledby="interaction-title">
-        <div class="container">
-          <div class="interaction-heading" data-reveal>
-            <div class="interaction-copy">
-              <h2 id="interaction-title">Почувствуй волну</h2>
-              <p>Проведи курсором по точкам или нажми кнопку, чтобы сетка отозвалась движением.</p>
-            </div>
-            <button class="button button-outline wave-button" id="dot-wave" type="button">
-              <span>Запустить волну</span><span class="button-arrow" aria-hidden="true">↗</span>
-            </button>
+      <section class="section build-section" aria-labelledby="build-title">
+        <div class="container build-layout">
+          <div class="build-intro" data-reveal>
+            <h2 id="build-title">Сайт собирается<br>по слоям</h2>
+            <p>Нажми на этап. Покажу, что сейчас изучаю и как одна часть страницы связана с другой.</p>
           </div>
-          <div class="dot-field" data-reveal>
-            <canvas id="dot-field-canvas" aria-hidden="true"></canvas>
-            <p class="dot-field-note">Наведи курсор или нажми, чтобы запустить волну.</p>
+          <div class="build-demo" data-reveal>
+            <canvas class="build-field" data-build-field aria-hidden="true"></canvas>
+            <div class="build-rail" aria-hidden="true"><span class="build-rail-fill" id="build-rail-fill"></span></div>
+            <div class="build-tabs" role="tablist" aria-label="Этапы создания сайта">
+              <button class="build-tab is-active" type="button" id="tab-html" role="tab" aria-selected="true" aria-controls="build-panel" tabindex="0" data-step="0">HTML</button>
+              <button class="build-tab" type="button" id="tab-css" role="tab" aria-selected="false" aria-controls="build-panel" tabindex="-1" data-step="1">CSS</button>
+              <button class="build-tab" type="button" id="tab-js" role="tab" aria-selected="false" aria-controls="build-panel" tabindex="-1" data-step="2">JavaScript</button>
+            </div>
+            <div class="build-panel" id="build-panel" role="tabpanel" aria-labelledby="tab-html" tabindex="0">
+              <p class="build-description" id="build-description">Сначала размечаю смысл: заголовок, текст, ссылки и кнопки.</p>
+              <pre class="build-code" id="build-code" aria-live="polite">&lt;main&gt;
+  &lt;h1&gt;Моя первая страница&lt;/h1&gt;
+&lt;/main&gt;</pre>
+            </div>
+            <p class="build-hint">Проведи курсором по полю или нажми, чтобы отправить волну</p>
           </div>
         </div>
       </section>
@@ -112,57 +109,54 @@ C:\Users\Dmitry&gt;</pre>
         <div class="container learning-layout">
           <div class="section-intro" data-reveal>
             <h2 id="about-title">Учусь на практике</h2>
-            <p>Разбираюсь в устройстве страниц и проверяю, как сайты ведут себя на разных экранах.</p>
+            <p>Постепенно осваиваю основы и превращаю их в готовые страницы. Сейчас моё внимание на этих вещах.</p>
           </div>
           <dl class="learning-list">
-            <div class="learning-row" data-reveal>
-              <dt>HTML</dt>
-              <dd>Изучаю разметку и структуру страницы.</dd>
-            </div>
-            <div class="learning-row" data-reveal>
-              <dt>CSS</dt>
-              <dd>Учусь собирать аккуратные интерфейсы.</dd>
-            </div>
-            <div class="learning-row" data-reveal>
-              <dt>Адаптация</dt>
-              <dd>Проверяю сайты на разных экранах.</dd>
-            </div>
+            <div class="learning-row" data-reveal><dt>HTML</dt><dd>Размечаю смысл и структуру страницы.</dd></div>
+            <div class="learning-row" data-reveal><dt>CSS</dt><dd>Подбираю ритм, отступы и типографику.</dd></div>
+            <div class="learning-row" data-reveal><dt>Адаптация</dt><dd>Проверяю, чтобы всё работало на телефоне.</dd></div>
           </dl>
         </div>
       </section>
 
-      <section class="section work-section" id="work" aria-labelledby="work-title">
-        <div class="container work-layout">
-          <div class="work-copy" data-reveal>
-            <h2 id="work-title">Проекты</h2>
-            <p>Пока собираю первые работы. Когда проект будет готов, здесь появятся его описание и ссылка.</p>
+      <section class="section folio-section" id="work" aria-labelledby="work-title">
+        <div class="container">
+          <div class="folio-heading" data-reveal>
+            <div><h2 id="work-title">Первая работа</h2><p>Пока в портфолио один проект. Зато он настоящий и продолжает расти.</p></div>
+            <span class="folio-count" aria-hidden="true">01 / 01</span>
           </div>
-          <div class="work-terminal" data-reveal>
-            <div class="work-terminal-path"><span class="prompt-mark">C:\&gt;</span> dir projects</div>
-            <p>Файлов пока нет.</p>
-            <a class="button button-outline" href="https://github.com/atomxdmx" target="_blank" rel="noopener noreferrer">
-              <span>Открыть GitHub</span><span class="button-arrow" aria-hidden="true">↗</span>
-            </a>
+          <div class="folio-spread" id="folio-spread">
+            <div class="folio-book" data-reveal>
+              <div class="book-pages" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="book-cover">
+                <div class="book-cover-top"><span class="book-monogram">DM</span><span>личный проект</span></div>
+                <div class="book-cover-title">Собираю<br>свой первый<br>сайт.</div>
+                <div class="book-cover-bottom"><span>Дмитрий Латута</span><span>2026</span></div>
+              </div>
+              <button class="book-open" id="folio-toggle" type="button" aria-expanded="false" aria-controls="folio-page"><span>Открыть лист проекта</span><span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="folio-page" id="folio-page" hidden>
+              <div class="folio-page-content">
+                <p class="folio-page-label">Личный проект · 2026</p>
+                <h3>С нуля и шаг за шагом</h3>
+                <p>Моя первая опубликованная работа. Сделана на HTML, CSS и JavaScript, а новые детали добавляю по мере учёбы.</p>
+                <div class="folio-links">
+                  <a class="text-link" href="https://atomxdmx.github.io/" target="_blank" rel="noopener noreferrer"><span>Открыть сайт</span><span class="arrow-mark" aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://github.com/atomxdmx/atomxdmx.github.io" target="_blank" rel="noopener noreferrer"><span>Посмотреть код</span><span class="arrow-mark" aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="section contact-section" id="contact" aria-labelledby="contact-title">
         <div class="container contact-layout">
-          <div class="contact-intro" data-reveal>
-            <h2 id="contact-title">Есть идея?</h2>
-            <p>Напиши мне, обсудим, что можно сделать.</p>
-          </div>
+          <div class="contact-intro" data-reveal><h2 id="contact-title">Есть идея?</h2><p>Напиши мне. Обсудим, как превратить её в страницу.</p></div>
           <div class="contact-list">
-            <a href="mailto:Latutadimagame@gmail.com" data-reveal>
-              <span class="contact-label">Почта</span><strong>Latutadimagame@gmail.com</strong><span class="contact-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a href="https://t.me/atomxdmx" target="_blank" rel="noopener noreferrer" data-reveal>
-              <span class="contact-label">Telegram</span><strong>@atomxdmx</strong><span class="contact-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a href="https://github.com/atomxdmx" target="_blank" rel="noopener noreferrer" data-reveal>
-              <span class="contact-label">GitHub</span><strong>github.com/atomxdmx</strong><span class="contact-arrow" aria-hidden="true">↗</span>
-            </a>
+            <a href="mailto:Latutadimagame@gmail.com" data-reveal><span class="contact-label">Почта</span><strong>Latutadimagame@gmail.com</strong><span class="contact-arrow" aria-hidden="true">↗</span></a>
+            <a href="https://t.me/atomxdmx" target="_blank" rel="noopener noreferrer" data-reveal><span class="contact-label">Telegram</span><strong>@atomxdmx</strong><span class="contact-arrow" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/atomxdmx" target="_blank" rel="noopener noreferrer" data-reveal><span class="contact-label">GitHub</span><strong>github.com/atomxdmx</strong><span class="contact-arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -170,10 +164,8 @@ C:\Users\Dmitry&gt;</pre>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <a class="brand footer-brand" href="#top" aria-label="Дмитрий, наверх">
-          <span class="brand-mark" aria-hidden="true">DM</span><span class="brand-name">Дмитрий</span>
-        </a>
-        <p>Собираю портфолио шаг за шагом.</p>
+        <a class="brand footer-brand" href="#top" aria-label="Дмитрий, наверх"><span class="brand-mark" aria-hidden="true">DM</span><span class="brand-name">Дмитрий</span></a>
+        <p>Собираю портфолио по одной строке кода.</p>
         <a class="footer-top" href="#top"><span>Наверх</span><span aria-hidden="true">↑</span></a>
       </div>
     </footer>
@@ -183,21 +175,15 @@ C:\Users\Dmitry&gt;</pre>
     <div class="windows-terminal">
       <div class="windows-titlebar">
         <div class="windows-tab">
-          <svg class="cmd-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-            <path d="M2 3.25h12v9.5H2zM4.25 6l2 1.5-2 1.5M7.5 9h3.25" />
-          </svg>
+          <svg class="cmd-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 3.25h12v9.5H2zM4.25 6l2 1.5-2 1.5M7.5 9h3.25" /></svg>
           <h2 id="console-tab-title">Командная строка</h2>
           <button class="console-close" id="console-close" type="button" aria-label="Закрыть консоль">×</button>
         </div>
-        <span class="windows-tab-action" aria-hidden="true">+</span>
-        <span class="windows-tab-action windows-chevron" aria-hidden="true">⌄</span>
+        <span class="windows-tab-action" aria-hidden="true">+</span><span class="windows-tab-action windows-chevron" aria-hidden="true">⌄</span>
         <div class="windows-title-controls" aria-hidden="true"><span><span class="window-minimize"></span></span><span>□</span></div>
         <button class="console-close console-window-close windows-window-close" id="console-window-close" type="button" aria-label="Закрыть окно консоли">×</button>
       </div>
-      <div class="console-body" id="terminal-screen">
-        <pre class="console-output" aria-live="off"><span id="console-text"></span><span class="terminal-cursor" aria-hidden="true">▋</span></pre>
-        <p class="visually-hidden" id="terminal-status" role="status" aria-live="polite">Профиль готов к запуску.</p>
-      </div>
+      <div class="console-body" id="terminal-screen"><pre class="console-output" aria-live="off"><span id="console-text"></span><span class="terminal-cursor" aria-hidden="true">▋</span></pre><p class="visually-hidden" id="terminal-status" role="status" aria-live="polite">Профиль готов к запуску.</p></div>
     </div>
   </dialog>
 </body>

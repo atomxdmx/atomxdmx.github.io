@@ -1,20 +1,13 @@
 document.documentElement.classList.add("js");
 
-const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+// Контактное меню: закрывается по повторному нажатию, Escape и клику снаружи.
 const contactMenu = document.querySelector(".contact-menu");
 if (contactMenu) {
   const toggle = contactMenu.querySelector(".contact-toggle");
   const panel = contactMenu.querySelector(".menu-panel");
   let closeTimer;
-
-  const openMenu = () => {
-    window.clearTimeout(closeTimer);
-    panel.hidden = false;
-    panel.inert = false;
-    toggle.setAttribute("aria-expanded", "true");
-    window.requestAnimationFrame(() => contactMenu.classList.add("is-open"));
-  };
 
   const closeMenu = (restoreFocus = false) => {
     if (panel.hidden) return;
@@ -25,12 +18,19 @@ if (contactMenu) {
     closeTimer = window.setTimeout(() => {
       panel.hidden = true;
       if (restoreFocus) toggle.focus();
-    }, motionPreference.matches ? 0 : 380);
+    }, reduceMotion.matches ? 0 : 360);
   };
 
   toggle.addEventListener("click", () => {
-    if (toggle.getAttribute("aria-expanded") === "true") closeMenu();
-    else openMenu();
+    if (!panel.hidden) {
+      closeMenu();
+      return;
+    }
+    window.clearTimeout(closeTimer);
+    panel.hidden = false;
+    panel.inert = false;
+    toggle.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(() => contactMenu.classList.add("is-open"));
   });
   document.addEventListener("pointerdown", (event) => {
     if (!contactMenu.contains(event.target)) closeMenu();
@@ -41,93 +41,100 @@ if (contactMenu) {
   panel.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => closeMenu()));
 }
 
+// Консоль печатает профиль и при закрытии быстро стирает строку за строкой.
 const profileDialog = document.querySelector("#profile-console");
 const launchConsole = document.querySelector("#terminal-launch");
 if (profileDialog && launchConsole) {
-  const consoleText = profileDialog.querySelector("#console-text");
-  const consoleBody = profileDialog.querySelector("#terminal-screen");
-  const consoleStatus = profileDialog.querySelector("#terminal-status");
+  const output = profileDialog.querySelector("#console-text");
+  const screen = profileDialog.querySelector("#terminal-screen");
+  const status = profileDialog.querySelector("#terminal-status");
   const closeButtons = profileDialog.querySelectorAll(".console-close");
-  const profileLines = [
+  const lines = [
     "Microsoft Windows [Version 10.0.26200.9168]",
     "(c) Microsoft Corporation. All rights reserved.",
     "",
-    "C:\\Users\\Dmitry> profile.bat",
+    "C:\\Users\\Latut> whoami",
     "",
-    "Имя: Дмитрий",
-    "О себе: учусь создавать красивые и действительно рабочие сайты.",
-    "Проекты: пока нет.",
+    "Дмитрий Латута",
+    "Начинающий фронтендер, который любит чистый код.",
+    "",
+    "C:\\Users\\Latut> dir projects",
+    "Сайт-портфолио",
+    "",
+    "C:\\Users\\Latut> type about.txt",
+    "Учусь создавать красивые и действительно рабочие сайты.",
     "",
     "Контакты:",
     "  Telegram: @atomxdmx",
     "  Email: Latutadimagame@gmail.com",
     "  GitHub: github.com/atomxdmx",
     "",
-    "C:\\Users\\Dmitry>"
+    "C:\\Users\\Latut>"
   ];
-  const profileOutput = profileLines.join("\n");
-  let mode = "idle";
+  const profile = lines.join("\n");
   let cursor = 0;
-  let typingTimer;
+  let mode = "idle";
+  let typeTimer;
   let eraseTimer;
-  let closeTimer;
+  let finishTimer;
 
   const clearTimers = () => {
-    window.clearTimeout(typingTimer);
+    window.clearTimeout(typeTimer);
     window.clearTimeout(eraseTimer);
-    window.clearTimeout(closeTimer);
+    window.clearTimeout(finishTimer);
   };
+  const scrollOutput = () => { screen.scrollTop = screen.scrollHeight; };
 
   const typeNext = () => {
     if (mode !== "typing") return;
-    if (cursor >= profileOutput.length) {
+    if (cursor >= profile.length) {
       mode = "complete";
-      consoleStatus.textContent = "Профиль загружен.";
+      status.textContent = "Профиль загружен.";
       return;
     }
-    const character = profileOutput[cursor++];
-    consoleText.textContent += character;
-    consoleBody.scrollTop = consoleBody.scrollHeight;
-    typingTimer = window.setTimeout(typeNext, character === "\n" ? 70 : 14);
+    const character = profile[cursor++];
+    output.textContent += character;
+    scrollOutput();
+    typeTimer = window.setTimeout(typeNext, character === "\n" ? 55 : 11);
   };
 
   const eraseNext = () => {
-    const currentText = consoleText.textContent;
-    if (currentText.length === 0) return;
-    consoleText.textContent = currentText.slice(0, Math.max(0, currentText.length - 7));
-    consoleBody.scrollTop = consoleBody.scrollHeight;
-    eraseTimer = window.setTimeout(eraseNext, 7);
+    if (!output.textContent.length) return;
+    output.textContent = output.textContent.slice(0, -Math.min(5, output.textContent.length));
+    scrollOutput();
+    eraseTimer = window.setTimeout(eraseNext, 5);
   };
 
   const openConsole = () => {
     if (profileDialog.open) return;
     clearTimers();
-    consoleText.textContent = "";
+    output.textContent = "";
+    cursor = 0;
     mode = "typing";
-    consoleStatus.textContent = "Печатаю профиль…";
+    status.textContent = "Печатаю профиль…";
     profileDialog.showModal();
-    window.requestAnimationFrame(() => profileDialog.classList.add("is-visible"));
-    typingTimer = window.setTimeout(typeNext, 260);
+    requestAnimationFrame(() => profileDialog.classList.add("is-visible"));
+    typeTimer = window.setTimeout(typeNext, 240);
   };
 
   const closeConsole = (restoreFocus = true) => {
     if (!profileDialog.open || mode === "closing") return;
     clearTimers();
     mode = "closing";
-    consoleStatus.textContent = "Стираю вывод…";
+    status.textContent = "Стираю вывод…";
     profileDialog.classList.remove("is-visible");
     profileDialog.classList.add("is-closing");
-    if (motionPreference.matches) consoleText.textContent = "";
+    if (reduceMotion.matches) output.textContent = "";
     else eraseNext();
-    closeTimer = window.setTimeout(() => {
+    finishTimer = window.setTimeout(() => {
       clearTimers();
       profileDialog.close();
       profileDialog.classList.remove("is-closing", "is-visible");
-      consoleText.textContent = "";
-      consoleStatus.textContent = "Профиль готов к запуску.";
+      output.textContent = "";
+      status.textContent = "Профиль готов к запуску.";
       mode = "idle";
       if (restoreFocus) launchConsole.focus();
-    }, motionPreference.matches ? 20 : 390);
+    }, reduceMotion.matches ? 20 : 430);
   };
 
   launchConsole.addEventListener("click", openConsole);
@@ -139,6 +146,9 @@ if (profileDialog && launchConsole) {
     event.preventDefault();
     closeConsole();
   });
+  window.addEventListener("scroll", () => {
+    if (profileDialog.open) closeConsole(false);
+  }, { passive: true });
   document.addEventListener("wheel", (event) => {
     if (profileDialog.open && Math.abs(event.deltaY) > 0) closeConsole(false);
   }, { passive: true });
@@ -147,6 +157,7 @@ if (profileDialog && launchConsole) {
   }, { passive: true });
 }
 
+// Спокойное появление секций по мере прокрутки.
 const revealItems = document.querySelectorAll("[data-reveal]");
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -161,289 +172,337 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((item) => item.classList.add("is-in"));
 }
 
-const matrixCanvas = document.querySelector("#matrix-field");
-if (matrixCanvas) {
-  const matrixContext = matrixCanvas.getContext("2d", { alpha: true });
-  const reduceMatrixMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const glyphs = "01<>[]{}()/";
-  const matrixColors = getComputedStyle(document.documentElement);
-  const trailColor = matrixColors.getPropertyValue("--color-matrix-trail").trim();
-  const glyphColor = matrixColors.getPropertyValue("--color-matrix-glyph").trim();
-  const headColor = matrixColors.getPropertyValue("--color-matrix-head").trim();
-  const fontFamily = matrixColors.getPropertyValue("--font-code").trim();
-  let matrixWidth = 0;
-  let matrixHeight = 0;
-  let fontSize = 15;
-  let columns = [];
-  let rafId = 0;
-  let lastFrameTime = 0;
-  let visible = false;
+// TechText: имя рисуется canvas-ом, контуры букв реагируют на курсор.
+const techText = document.querySelector("[data-tech-text]");
+if (techText) {
+  const canvas = techText.querySelector(".tech-canvas");
+  const context = canvas?.getContext("2d", { alpha: true });
+  if (context) {
+    const text = "Дмитрий";
+    const characters = Array.from(text);
+    const palette = getComputedStyle(document.documentElement);
+    const accent = palette.getPropertyValue("--color-moss").trim();
+    const ink = palette.getPropertyValue("--color-ink").trim();
+    let width = 0;
+    let height = 0;
+    let scale = 1;
+    let positions = [];
+    let activeIndex = -1;
+    let pointerY = -1;
+    let visible = false;
+    let introAt = 0;
+    let introStarted = false;
+    let frame = 0;
+    let kickIndex = -1;
+    let kickAt = 0;
 
-  const drawStaticMatrix = () => {
-    if (!matrixContext) return;
-    matrixContext.clearRect(0, 0, matrixWidth, matrixHeight);
-    matrixContext.fillStyle = trailColor;
-    matrixContext.fillRect(0, 0, matrixWidth, matrixHeight);
-    columns.forEach((column, index) => {
-      const x = index * fontSize * 1.4;
-      const head = Math.random() * (matrixHeight / fontSize);
-      for (let tail = 0; tail < 7; tail += 1) {
-        const y = (head - tail) * fontSize;
-        if (y < 0 || y > matrixHeight) continue;
-        matrixContext.fillStyle = tail === 0 ? headColor : glyphColor;
-        matrixContext.fillText(glyphs[(column.char + tail) % glyphs.length], x, y);
-      }
+    const requestDraw = () => {
+      if (visible && !document.hidden && !frame) frame = requestAnimationFrame(draw);
+    };
+
+    const layout = () => {
+      const bounds = canvas.getBoundingClientRect();
+      width = bounds.width;
+      height = bounds.height;
+      if (!width || !height) return;
+      scale = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      const style = getComputedStyle(techText);
+      let size = parseFloat(style.fontSize) || 72;
+      const gap = parseFloat(style.letterSpacing) || 0;
+      const font = () => { context.font = `${style.fontWeight || 600} ${size}px ${style.fontFamily || "sans-serif"}`; };
+      font();
+      const measure = context.measureText(text).width + gap * (characters.length - 1);
+      if (measure > width) { size *= (width - 4) / measure; font(); }
+      const metrics = context.measureText(text);
+      const ascent = metrics.actualBoundingBoxAscent || size * .77;
+      const descent = metrics.actualBoundingBoxDescent || size * .2;
+      const baseline = (height - ascent - descent) / 2 + ascent;
+      positions = [];
+      let x = 0;
+      characters.forEach((character) => {
+        const charWidth = context.measureText(character).width;
+        positions.push({ character, x, width: charWidth });
+        x += charWidth + gap;
+      });
+      const offsetX = Math.max(0, (width - x + gap) / 2);
+      positions.forEach((item) => { item.x += offsetX; });
+      techText.classList.add("is-ready");
+      requestDraw();
+    };
+
+    const draw = (time) => {
+      frame = 0;
+      context.clearRect(0, 0, width, height);
+      if (!positions.length) return;
+      const style = getComputedStyle(techText);
+      const size = parseFloat(style.fontSize) || height;
+      context.font = `${style.fontWeight || 600} ${size}px ${style.fontFamily || "sans-serif"}`;
+      context.textBaseline = "alphabetic";
+      const metrics = context.measureText("Д");
+      const ascent = metrics.actualBoundingBoxAscent || height * .74;
+      const descent = metrics.actualBoundingBoxDescent || height * .18;
+      const baseline = (height - ascent - descent) / 2 + ascent;
+      const boxY = baseline - ascent - Math.max(4, size * .055);
+      const boxHeight = Math.min(height - 4, ascent + descent + Math.max(8, size * .11));
+      const introElapsed = introStarted ? time - introAt : Infinity;
+      const kickElapsed = time - kickAt;
+      const kicking = kickIndex >= 0 && kickElapsed < 560 && !reduceMotion.matches;
+      const pointerOnLetter = activeIndex >= 0 && pointerY >= boxY - 12 && pointerY <= boxY + boxHeight + 12;
+
+      positions.forEach((item, index) => {
+        const introOutline = introStarted && !reduceMotion.matches && introElapsed - index * 68 < 230;
+        const focused = index === activeIndex && pointerY >= boxY - 12 && pointerY <= boxY + boxHeight + 12;
+        const distance = Math.abs(index - kickIndex);
+        const offset = kicking && distance < 4 ? -Math.sin(Math.PI * Math.min(1, kickElapsed / 560)) * Math.max(0, 13 - distance * 3) : 0;
+        context.fillStyle = focused ? accent : ink;
+        context.fillText(item.character, item.x, baseline + offset);
+        if (focused || introOutline) {
+          context.strokeStyle = focused ? ink : accent;
+          context.lineWidth = 1.4;
+          context.setLineDash([3.5, 2.5]);
+          context.lineDashOffset = reduceMotion.matches ? 0 : (time / 80) % 6;
+          context.strokeText(item.character, item.x, baseline + offset);
+          context.setLineDash([]);
+        }
+      });
+
+      const typing = introStarted && !reduceMotion.matches && introElapsed < characters.length * 68 + 230;
+      if (typing || kicking || (pointerOnLetter && !reduceMotion.matches)) requestDraw();
+    };
+
+    const updatePointer = (event) => {
+      const bounds = canvas.getBoundingClientRect();
+      const x = event.clientX - bounds.left;
+      pointerY = event.clientY - bounds.top;
+      activeIndex = positions.findIndex((item) => item.character !== " " && x >= item.x - 2 && x <= item.x + item.width + 2);
+      requestDraw();
+    };
+
+    canvas.addEventListener("pointermove", updatePointer, { passive: true });
+    canvas.addEventListener("pointerenter", updatePointer, { passive: true });
+    canvas.addEventListener("pointerleave", () => { activeIndex = -1; pointerY = -1; requestDraw(); });
+    canvas.addEventListener("pointerdown", (event) => {
+      updatePointer(event);
+      if (activeIndex >= 0 && !reduceMotion.matches) { kickIndex = activeIndex; kickAt = performance.now(); requestDraw(); }
     });
-  };
 
-  const resizeMatrix = () => {
-    if (!matrixContext) return;
-    const bounds = matrixCanvas.getBoundingClientRect();
-    const scale = Math.min(window.devicePixelRatio || 1, 1.35);
-    matrixWidth = bounds.width;
-    matrixHeight = bounds.height;
-    matrixCanvas.width = Math.floor(matrixWidth * scale);
-    matrixCanvas.height = Math.floor(matrixHeight * scale);
-    matrixContext.setTransform(scale, 0, 0, scale, 0, 0);
-    fontSize = matrixWidth < 680 ? 14 : 16;
-    matrixContext.font = fontSize + "px " + fontFamily;
-    columns = Array.from({ length: Math.ceil(matrixWidth / (fontSize * 1.4)) }, () => ({
-      y: Math.random() * -30,
-      speed: .18 + Math.random() * .42,
-      char: Math.floor(Math.random() * glyphs.length)
-    }));
-    if (reduceMatrixMotion.matches) drawStaticMatrix();
-  };
-
-  const drawMatrix = (time) => {
-    rafId = 0;
-    if (!visible || document.hidden || reduceMatrixMotion.matches || !matrixContext) return;
-    if (time - lastFrameTime < 42) {
-      rafId = window.requestAnimationFrame(drawMatrix);
-      return;
-    }
-    lastFrameTime = time;
-    matrixContext.fillStyle = trailColor;
-    matrixContext.fillRect(0, 0, matrixWidth, matrixHeight);
-    columns.forEach((column, index) => {
-      const x = index * fontSize * 1.4;
-      const y = column.y * fontSize;
-      matrixContext.fillStyle = Math.random() > .985 ? headColor : glyphColor;
-      matrixContext.fillText(glyphs[column.char], x, y);
-      if (Math.random() > .92) column.char = Math.floor(Math.random() * glyphs.length);
-      column.y += column.speed;
-      if (y > matrixHeight && Math.random() > .975) {
-        column.y = Math.random() * -18;
-        column.speed = .18 + Math.random() * .42;
-      }
-    });
-    rafId = window.requestAnimationFrame(drawMatrix);
-  };
-
-  const startMatrix = () => {
-    if (visible && !document.hidden && !reduceMatrixMotion.matches && !rafId) {
-      rafId = window.requestAnimationFrame(drawMatrix);
-    }
-  };
-  const stopMatrix = () => {
-    if (!rafId) return;
-    window.cancelAnimationFrame(rafId);
-    rafId = 0;
-  };
-
-  resizeMatrix();
-  if ("IntersectionObserver" in window) {
-    const matrixObserver = new IntersectionObserver((entries) => {
-      visible = entries[0].isIntersecting;
-      if (visible) startMatrix();
-      else stopMatrix();
-    }, { rootMargin: "80px" });
-    matrixObserver.observe(matrixCanvas);
-  } else {
-    visible = true;
-    startMatrix();
+    const startIntro = () => {
+      if (!introStarted) { introStarted = true; introAt = performance.now(); }
+      requestDraw();
+    };
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) startIntro();
+        else if (frame) { cancelAnimationFrame(frame); frame = 0; }
+      }, { threshold: .35 });
+      observer.observe(techText);
+    } else { visible = true; startIntro(); }
+    if ("ResizeObserver" in window) new ResizeObserver(layout).observe(techText);
+    else window.addEventListener("resize", layout, { passive: true });
+    document.fonts?.ready.then(layout);
+    document.addEventListener("visibilitychange", requestDraw);
+    reduceMotion.addEventListener("change", requestDraw);
+    layout();
   }
-  window.addEventListener("resize", resizeMatrix, { passive: true });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stopMatrix();
-    else startMatrix();
-  });
-  reduceMatrixMotion.addEventListener("change", () => {
-    if (reduceMatrixMotion.matches) {
-      stopMatrix();
-      drawStaticMatrix();
-    } else startMatrix();
+}
+
+// Переключатель HTML / CSS / JavaScript с поддержкой клавиатуры.
+const buildTabs = Array.from(document.querySelectorAll(".build-tab"));
+if (buildTabs.length) {
+  const panel = document.querySelector("#build-panel");
+  const description = document.querySelector("#build-description");
+  const code = document.querySelector("#build-code");
+  const rail = document.querySelector("#build-rail-fill");
+  let panelAnimationTimer;
+  const steps = [
+    { title: "tab-html", description: "Сначала размечаю смысл: заголовок, текст, ссылки и кнопки.", code: "<main>\n  <h1>Моя первая страница</h1>\n</main>" },
+    { title: "tab-css", description: "Затем задаю странице характер: цвета, шрифты, ритм и адаптацию.", code: "main {\n  max-width: 72rem;\n  margin-inline: auto;\n  padding: 2rem;\n}" },
+    { title: "tab-js", description: "Добавляю поведение: меню, понятные реакции на нажатия и движение.", code: "button.addEventListener(\n  'click', openMenu\n);" }
+  ];
+  const selectStep = (index, moveFocus = false) => {
+    const step = steps[index];
+    buildTabs.forEach((tab, tabIndex) => {
+      const selected = tabIndex === index;
+      tab.classList.toggle("is-active", selected);
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      if (selected) panel.setAttribute("aria-labelledby", tab.id);
+    });
+    description.textContent = step.description;
+    code.textContent = step.code;
+    if (rail) rail.style.transform = `translateX(${index * 100}%)`;
+    panel.classList.remove("is-changing");
+    void panel.offsetWidth;
+    panel.classList.add("is-changing");
+    window.clearTimeout(panelAnimationTimer);
+    panelAnimationTimer = window.setTimeout(() => panel.classList.remove("is-changing"), reduceMotion.matches ? 10 : 700);
+    if (moveFocus) buildTabs[index].focus();
+  };
+  buildTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectStep(index));
+    tab.addEventListener("keydown", (event) => {
+      let next = index;
+      if (event.key === "ArrowRight") next = (index + 1) % buildTabs.length;
+      else if (event.key === "ArrowLeft") next = (index - 1 + buildTabs.length) % buildTabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = buildTabs.length - 1;
+      else return;
+      event.preventDefault();
+      selectStep(next, true);
+    });
   });
 }
 
-const dotCanvas = document.querySelector("#dot-field-canvas");
-const waveButton = document.querySelector("#dot-wave");
-if (dotCanvas && waveButton) {
-  const context = dotCanvas.getContext("2d", { alpha: true });
-  const colorTokens = getComputedStyle(document.documentElement);
-  const baseColor = colorTokens.getPropertyValue("--color-dot").trim();
-  const activeColor = colorTokens.getPropertyValue("--color-dot-active").trim();
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const spacing = 28;
-  let width = 0;
-  let height = 0;
-  let points = [];
-  let waves = [];
-  let animationId = 0;
-  let pointerTimer;
-  let visible = false;
-  let pointer = { x: -1000, y: -1000, active: false };
+// Dot field на карточке: точки расходятся от курсора, клик посылает волну.
+const buildCanvas = document.querySelector("[data-build-field]");
+if (buildCanvas) {
+  const buildCard = buildCanvas.closest(".build-demo");
+  const context = buildCanvas.getContext("2d", { alpha: true });
+  if (context && buildCard) {
+    const spacing = 26;
+    let width = 0;
+    let height = 0;
+    let scale = 1;
+    let points = [];
+    let waves = [];
+    let visible = false;
+    let frame = 0;
+    let stopPointerTimer;
+    let pointer = { x: -1000, y: -1000, active: false };
 
-  const requestDraw = () => {
-    if (visible && !document.hidden && context && !animationId) {
-      animationId = window.requestAnimationFrame(draw);
-    }
-  };
-
-  const resize = () => {
-    if (!context) return;
-    const bounds = dotCanvas.getBoundingClientRect();
-    const scale = Math.min(window.devicePixelRatio || 1, 1.5);
-    width = bounds.width;
-    height = bounds.height;
-    dotCanvas.width = Math.floor(width * scale);
-    dotCanvas.height = Math.floor(height * scale);
-    context.setTransform(scale, 0, 0, scale, 0, 0);
-    points = [];
-    for (let y = spacing / 2; y < height; y += spacing) {
-      for (let x = spacing / 2; x < width; x += spacing) {
-        points.push({ x, y, dx: 0, dy: 0, vx: 0, vy: 0 });
+    const requestDraw = () => {
+      if (visible && !document.hidden && !frame) frame = requestAnimationFrame(draw);
+    };
+    const resize = () => {
+      const bounds = buildCard.getBoundingClientRect();
+      width = bounds.width;
+      height = bounds.height;
+      if (!width || !height) return;
+      scale = Math.min(window.devicePixelRatio || 1, 1.5);
+      buildCanvas.width = Math.round(width * scale);
+      buildCanvas.height = Math.round(height * scale);
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      points = [];
+      for (let y = spacing / 2; y < height; y += spacing) {
+        for (let x = spacing / 2; x < width; x += spacing) points.push({ x, y, dx: 0, dy: 0, vx: 0, vy: 0 });
       }
-    }
-    requestDraw();
-  };
-
-  const burst = (x, y) => {
-    if (reducedMotion.matches) return;
-    waves.push({ x, y, started: performance.now() });
-    if (waves.length > 3) waves.shift();
-    requestDraw();
-  };
-
-  const draw = (time) => {
-    animationId = 0;
-    if (!visible || document.hidden || !context) return;
-    context.clearRect(0, 0, width, height);
-    const runningWaves = reducedMotion.matches ? [] : waves.filter((wave) => time - wave.started < 900);
-    waves = runningWaves;
-    let movingPoints = false;
-
-    points.forEach((point) => {
-      let targetX = 0;
-      let targetY = 0;
-      let pointerGlow = 0;
-      let waveGlow = 0;
-      let waveShiftX = 0;
-      let waveShiftY = 0;
-
-      if (!reducedMotion.matches && pointer.active) {
-        const dx = point.x - pointer.x;
-        const dy = point.y - pointer.y;
-        const distance = Math.hypot(dx, dy);
-        const force = Math.max(0, 1 - distance / 116);
-        pointerGlow = force;
-        if (distance > 0 && force > 0) {
-          const push = force * force * 18;
-          targetX = dx / distance * push;
-          targetY = dy / distance * push;
+      requestDraw();
+    };
+    const draw = (time) => {
+      frame = 0;
+      if (!visible || document.hidden) return;
+      context.clearRect(0, 0, width, height);
+      waves = reduceMotion.matches ? [] : waves.filter((wave) => time - wave.started < 980);
+      let moving = false;
+      points.forEach((point) => {
+        let targetX = 0;
+        let targetY = 0;
+        let glow = 0;
+        let waveX = 0;
+        let waveY = 0;
+        if (!reduceMotion.matches && pointer.active) {
+          const dx = point.x - pointer.x;
+          const dy = point.y - pointer.y;
+          const distance = Math.hypot(dx, dy);
+          const force = Math.max(0, 1 - distance / 104);
+          glow = force;
+          if (distance > 0 && force > 0) {
+            targetX = dx / distance * force * force * 17;
+            targetY = dy / distance * force * force * 17;
+          }
         }
-      }
-
-      runningWaves.forEach((wave) => {
-        const dx = point.x - wave.x;
-        const dy = point.y - wave.y;
-        const distance = Math.hypot(dx, dy);
-        const progress = (time - wave.started) / 900;
-        const radius = progress * Math.max(width, height) * .78;
-        const intensity = Math.max(0, 1 - Math.abs(distance - radius) / 22) * (1 - progress * .45);
-        waveGlow = Math.max(waveGlow, intensity);
-        if (distance > 0 && intensity > 0) {
-          waveShiftX += dx / distance * intensity * 5;
-          waveShiftY += dy / distance * intensity * 5;
-        }
+        waves.forEach((wave) => {
+          const dx = point.x - wave.x;
+          const dy = point.y - wave.y;
+          const distance = Math.hypot(dx, dy);
+          const progress = (time - wave.started) / 980;
+          const radius = progress * Math.max(width, height) * .8;
+          const intensity = Math.max(0, 1 - Math.abs(distance - radius) / 24) * (1 - progress * .45);
+          glow = Math.max(glow, intensity);
+          if (distance > 0 && intensity > 0) {
+            waveX += dx / distance * intensity * 5;
+            waveY += dy / distance * intensity * 5;
+          }
+        });
+        point.vx += (targetX - point.dx) * .13;
+        point.vy += (targetY - point.dy) * .13;
+        point.vx *= .76;
+        point.vy *= .76;
+        point.dx += point.vx;
+        point.dy += point.vy;
+        if (Math.abs(point.dx) > .08 || Math.abs(point.dy) > .08 || Math.abs(point.vx) > .08 || Math.abs(point.vy) > .08) moving = true;
+        context.beginPath();
+        context.fillStyle = `rgba(145, 170, 125, ${.18 + glow * .65})`;
+        context.arc(point.x + point.dx + waveX, point.y + point.dy + waveY, 1.1 + glow * 1.5, 0, Math.PI * 2);
+        context.fill();
       });
+      if (!reduceMotion.matches && (pointer.active || waves.length || moving)) requestDraw();
+      else if (moving) requestDraw();
+    };
+    const localPoint = (event) => {
+      const bounds = buildCard.getBoundingClientRect();
+      return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+    };
 
-      point.vx += (targetX - point.dx) * .12;
-      point.vy += (targetY - point.dy) * .12;
-      point.vx *= .76;
-      point.vy *= .76;
-      point.dx += point.vx;
-      point.dy += point.vy;
-      if (Math.abs(point.dx) > .08 || Math.abs(point.dy) > .08 || Math.abs(point.vx) > .08 || Math.abs(point.vy) > .08) movingPoints = true;
-
-      const highlight = Math.max(pointerGlow, waveGlow);
-      const radius = 1.25 + highlight * 1.7;
-      context.beginPath();
-      context.fillStyle = highlight > .06 ? activeColor : baseColor;
-      context.arc(point.x + point.dx + waveShiftX, point.y + point.dy + waveShiftY, radius, 0, Math.PI * 2);
-      context.fill();
-    });
-
-    if (!reducedMotion.matches && (pointer.active || runningWaves.length > 0 || movingPoints)) requestDraw();
-  };
-
-  const localPoint = (event) => {
-    const bounds = dotCanvas.getBoundingClientRect();
-    return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
-  };
-
-  dotCanvas.addEventListener("pointermove", (event) => {
-    const point = localPoint(event);
-    pointer.x = point.x;
-    pointer.y = point.y;
-    pointer.active = !reducedMotion.matches;
-    window.clearTimeout(pointerTimer);
-    pointerTimer = window.setTimeout(() => {
+    buildCard.addEventListener("pointermove", (event) => {
+      const position = localPoint(event);
+      pointer = { ...position, active: !reduceMotion.matches };
+      window.clearTimeout(stopPointerTimer);
+      stopPointerTimer = window.setTimeout(() => { pointer.active = false; requestDraw(); }, 720);
+      requestDraw();
+    }, { passive: true });
+    buildCard.addEventListener("pointerleave", () => {
+      window.clearTimeout(stopPointerTimer);
       pointer.active = false;
       requestDraw();
-    }, 850);
-    requestDraw();
-  }, { passive: true });
-  dotCanvas.addEventListener("pointerleave", () => {
-    window.clearTimeout(pointerTimer);
-    pointer.active = false;
-    requestDraw();
-  });
-  dotCanvas.addEventListener("pointerdown", (event) => {
-    const point = localPoint(event);
-    pointer.x = point.x;
-    pointer.y = point.y;
-    burst(point.x, point.y);
-  });
-  waveButton.addEventListener("click", () => burst(width / 2, height / 2));
-  reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches) {
-      pointer.active = false;
-      waves = [];
-      points.forEach((point) => {
-        point.dx = 0;
-        point.dy = 0;
-        point.vx = 0;
-        point.vy = 0;
-      });
-    }
-    requestDraw();
-  });
+    });
+    buildCard.addEventListener("pointerdown", (event) => {
+      if (reduceMotion.matches) return;
+      const position = localPoint(event);
+      waves.push({ ...position, started: performance.now() });
+      if (waves.length > 2) waves.shift();
+      requestDraw();
+    });
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      visible = entries[0].isIntersecting;
-      if (visible) requestDraw();
-      else if (animationId) {
-        window.cancelAnimationFrame(animationId);
-        animationId = 0;
-      }
-    }, { rootMargin: "80px" });
-    observer.observe(dotCanvas);
-  } else {
-    visible = true;
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) requestDraw();
+        else if (frame) { cancelAnimationFrame(frame); frame = 0; }
+      }, { rootMargin: "80px" });
+      observer.observe(buildCard);
+    } else { visible = true; }
+    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(buildCard);
+    else window.addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", requestDraw);
+    resize();
   }
-  window.addEventListener("resize", resize, { passive: true });
-  document.addEventListener("visibilitychange", requestDraw);
-  resize();
+}
+
+// Книжный макет раскрывает реальную страницу проекта и её исходный код.
+const folioToggle = document.querySelector("#folio-toggle");
+if (folioToggle) {
+  const spread = document.querySelector("#folio-spread");
+  const page = document.querySelector("#folio-page");
+  const book = document.querySelector(".folio-book");
+  const label = folioToggle.querySelector("span:first-child");
+  folioToggle.addEventListener("click", () => {
+    const isOpen = folioToggle.getAttribute("aria-expanded") === "true";
+    folioToggle.setAttribute("aria-expanded", String(!isOpen));
+    spread.classList.toggle("is-open", !isOpen);
+    book.classList.toggle("is-open", !isOpen);
+    label.textContent = isOpen ? "Открыть лист проекта" : "Закрыть лист проекта";
+    if (isOpen) {
+      page.inert = true;
+      page.hidden = true;
+      folioToggle.focus();
+    } else {
+      page.hidden = false;
+      page.inert = false;
+    }
+  });
 }
