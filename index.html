@@ -12,11 +12,11 @@
   <meta property="og:title" content="Дмитрий, веб-разработка">
   <meta property="og:description" content="Учусь создавать понятные и рабочие сайты.">
   <meta property="og:url" content="https://atomxdmx.github.io/">
-  <link rel="preload" href="fonts/martian-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=12">
-  <script src="script.js?v=7" defer></script>
-  <title>Дмитрий, начинающий веб-разработчик</title>
+  <link rel="preload" href="fonts/ibm-plex/plex-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex/plex-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=13">
+  <script src="script.js?v=8" defer></script>
+  <title>Дмитрий: веб-разработка</title>
 </head>
 <body>
   <div class="page-shell">
@@ -66,15 +66,44 @@
           </div>
 
           <div class="terminal-launcher" data-reveal>
-            <div class="terminal-launcher-head">
-              <span>Консоль профиля</span>
-              <span>about.txt</span>
+            <div class="terminal-preview-titlebar" aria-hidden="true">
+              <div class="terminal-preview-tab">
+                <svg class="cmd-icon" viewBox="0 0 16 16" focusable="false">
+                  <path d="M2 3.25h12v9.5H2zM4.25 6l2 1.5-2 1.5M7.5 9h3.25" />
+                </svg>
+                <span>Командная строка</span>
+                <span class="preview-tab-close">×</span>
+              </div>
+              <span class="preview-window-action"><span class="window-minimize"></span></span><span class="preview-window-action">□</span><span class="preview-window-action">×</span>
             </div>
-            <p class="terminal-command"><span class="terminal-prompt">$</span> <span>cat about.txt</span></p>
-            <p class="terminal-instruction">Нажми, чтобы открыть профиль в консоли.</p>
-            <button class="button terminal-trigger" id="terminal-launch" type="button" aria-haspopup="dialog">
-              <span id="terminal-launch-label">Открыть консоль</span><span class="button-arrow" aria-hidden="true">↵</span>
+            <pre class="terminal-preview-screen" aria-hidden="true">Microsoft Windows [Version 10.0.26200.9168]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Dmitry&gt;</pre>
+            <div class="terminal-launcher-footer">
+              <span class="terminal-preview-caption">Профиль Дмитрия · командная строка</span>
+              <button class="terminal-trigger" id="terminal-launch" type="button" aria-haspopup="dialog">
+                <span id="terminal-launch-label">Открыть профиль</span><span class="button-arrow" aria-hidden="true">↵</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section interaction-section" aria-labelledby="interaction-title">
+        <div class="container">
+          <div class="interaction-heading" data-reveal>
+            <div class="interaction-copy">
+              <h2 id="interaction-title">Почувствуй волну</h2>
+              <p>Проведи курсором по точкам или нажми кнопку, чтобы сетка отозвалась движением.</p>
+            </div>
+            <button class="button button-outline wave-button" id="dot-wave" type="button">
+              <span>Запустить волну</span><span class="button-arrow" aria-hidden="true">↗</span>
             </button>
+          </div>
+          <div class="dot-field" data-reveal>
+            <canvas id="dot-field-canvas" aria-hidden="true"></canvas>
+            <p class="dot-field-note">Наведи курсор или нажми, чтобы запустить волну.</p>
           </div>
         </div>
       </section>
@@ -83,18 +112,18 @@
         <div class="container learning-layout">
           <div class="section-intro" data-reveal>
             <h2 id="about-title">Учусь на практике</h2>
-            <p>Разбираюсь в структуре страниц и проверяю, как сайты ведут себя на разных экранах.</p>
+            <p>Разбираюсь в устройстве страниц и проверяю, как сайты ведут себя на разных экранах.</p>
           </div>
-          <dl class="learning-list" data-reveal>
-            <div class="learning-row">
+          <dl class="learning-list">
+            <div class="learning-row" data-reveal>
               <dt>HTML</dt>
               <dd>Изучаю разметку и структуру страницы.</dd>
             </div>
-            <div class="learning-row">
+            <div class="learning-row" data-reveal>
               <dt>CSS</dt>
               <dd>Учусь собирать аккуратные интерфейсы.</dd>
             </div>
-            <div class="learning-row">
+            <div class="learning-row" data-reveal>
               <dt>Адаптация</dt>
               <dd>Проверяю сайты на разных экранах.</dd>
             </div>
@@ -103,15 +132,18 @@
       </section>
 
       <section class="section work-section" id="work" aria-labelledby="work-title">
-        <div class="container work-layout" data-reveal>
-          <div class="work-copy">
+        <div class="container work-layout">
+          <div class="work-copy" data-reveal>
             <h2 id="work-title">Проекты</h2>
-            <p>Пока без проектов. Когда появится готовая работа, здесь будут её описание и ссылка.</p>
+            <p>Пока собираю первые работы. Когда проект будет готов, здесь появятся его описание и ссылка.</p>
           </div>
-          <p class="work-prompt"><span>$ ls ~/projects</span><br>пока пусто</p>
-          <a class="button button-outline" href="https://github.com/atomxdmx" target="_blank" rel="noopener noreferrer">
-            <span>Открыть GitHub</span><span class="button-arrow" aria-hidden="true">↗</span>
-          </a>
+          <div class="work-terminal" data-reveal>
+            <div class="work-terminal-path"><span class="prompt-mark">C:\&gt;</span> dir projects</div>
+            <p>Файлов пока нет.</p>
+            <a class="button button-outline" href="https://github.com/atomxdmx" target="_blank" rel="noopener noreferrer">
+              <span>Открыть GitHub</span><span class="button-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -119,16 +151,16 @@
         <div class="container contact-layout">
           <div class="contact-intro" data-reveal>
             <h2 id="contact-title">Есть идея?</h2>
-            <p>Напиши мне, и обсудим, что можно сделать.</p>
+            <p>Напиши мне, обсудим, что можно сделать.</p>
           </div>
-          <div class="contact-list" data-reveal>
-            <a href="mailto:Latutadimagame@gmail.com">
+          <div class="contact-list">
+            <a href="mailto:Latutadimagame@gmail.com" data-reveal>
               <span class="contact-label">Почта</span><strong>Latutadimagame@gmail.com</strong><span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
-            <a href="https://t.me/atomxdmx" target="_blank" rel="noopener noreferrer">
+            <a href="https://t.me/atomxdmx" target="_blank" rel="noopener noreferrer" data-reveal>
               <span class="contact-label">Telegram</span><strong>@atomxdmx</strong><span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
-            <a href="https://github.com/atomxdmx" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/atomxdmx" target="_blank" rel="noopener noreferrer" data-reveal>
               <span class="contact-label">GitHub</span><strong>github.com/atomxdmx</strong><span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
@@ -147,16 +179,24 @@
     </footer>
   </div>
 
-  <dialog class="console-dialog" id="profile-console" aria-labelledby="console-title">
-    <div class="console-window">
-      <div class="console-toolbar">
-        <h2 id="console-title">Профиль Дмитрия</h2>
-        <button class="console-close" id="console-close" type="button" aria-label="Закрыть консоль">×</button>
+  <dialog class="console-dialog" id="profile-console" aria-labelledby="console-tab-title">
+    <div class="windows-terminal">
+      <div class="windows-titlebar">
+        <div class="windows-tab">
+          <svg class="cmd-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M2 3.25h12v9.5H2zM4.25 6l2 1.5-2 1.5M7.5 9h3.25" />
+          </svg>
+          <h2 id="console-tab-title">Командная строка</h2>
+          <button class="console-close" id="console-close" type="button" aria-label="Закрыть консоль">×</button>
+        </div>
+        <span class="windows-tab-action" aria-hidden="true">+</span>
+        <span class="windows-tab-action windows-chevron" aria-hidden="true">⌄</span>
+        <div class="windows-title-controls" aria-hidden="true"><span><span class="window-minimize"></span></span><span>□</span></div>
+        <button class="console-close console-window-close windows-window-close" id="console-window-close" type="button" aria-label="Закрыть окно консоли">×</button>
       </div>
       <div class="console-body" id="terminal-screen">
-        <p class="console-path">~/portfolio <span>profile.txt</span></p>
-        <pre class="console-output" aria-live="off"><span class="terminal-prompt" aria-hidden="true">$ </span><span id="console-text"></span><span class="terminal-cursor" aria-hidden="true">▋</span></pre>
-        <p class="console-status" id="terminal-status" role="status" aria-live="polite">Профиль готов к запуску.</p>
+        <pre class="console-output" aria-live="off"><span id="console-text"></span><span class="terminal-cursor" aria-hidden="true">▋</span></pre>
+        <p class="visually-hidden" id="terminal-status" role="status" aria-live="polite">Профиль готов к запуску.</p>
       </div>
     </div>
   </dialog>
