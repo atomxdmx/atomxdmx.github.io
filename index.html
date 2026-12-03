@@ -12,17 +12,18 @@
   <meta property="og:title" content="Дмитрий, веб-разработка">
   <meta property="og:description" content="Учусь создавать понятные и рабочие сайты.">
   <meta property="og:url" content="https://atomxdmx.github.io/">
-  <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script src="script.js?v=4" defer></script>
-  <title>Дмитрий, веб-разработка</title>
+  <link rel="preload" href="fonts/martian-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script src="script.js?v=5" defer></script>
+  <title>Дмитрий, начинающий веб-разработчик</title>
 </head>
 <body>
   <div class="page-shell">
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="#top" aria-label="Дмитрий, на главную">
-          <span class="brand-mark" aria-hidden="true">d</span>
+          <span class="brand-mark" aria-hidden="true">DM</span>
           <span class="brand-name">Дмитрий</span>
         </a>
         <nav class="main-nav" aria-label="Основная навигация">
@@ -32,7 +33,7 @@
         </nav>
         <div class="contact-menu">
           <button class="contact-toggle" type="button" aria-expanded="false" aria-controls="contact-popover">
-            <span>Связаться</span>
+            <span>Написать</span>
             <span class="arrow-mark" aria-hidden="true">↗</span>
           </button>
           <div class="menu-panel" id="contact-popover" hidden>
@@ -49,10 +50,11 @@
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
+        <canvas class="matrix-canvas" id="matrix-field" aria-hidden="true"></canvas>
         <div class="container hero-grid">
           <div class="hero-copy" data-reveal>
-            <h1 id="hero-title"><span>Привет, я</span><span>Дмитрий.</span></h1>
-            <p class="hero-lead">Учусь создавать красивые и действительно рабочие сайты, понятные людям и удобные на телефоне.</p>
+            <h1 id="hero-title"><span>Привет, я</span><span class="hero-name">Дмитрий.</span></h1>
+            <p class="hero-lead">Учусь создавать красивые и рабочие сайты, понятные людям и удобные на телефоне.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#work">
                 <span>Посмотреть работы</span><span class="button-arrow" aria-hidden="true">↓</span>
@@ -61,29 +63,19 @@
                 <span>Мой GitHub</span><span class="arrow-mark" aria-hidden="true">↗</span>
               </a>
             </div>
-            <p class="hero-note">Начинающий веб-разработчик</p>
           </div>
 
-          <section class="terminal-card" aria-label="Интерактивная консоль Дмитрия" data-reveal>
-            <div class="terminal-card-head">
-              <span class="terminal-card-mark" aria-hidden="true">&gt;_</span>
-              <div>
-                <p class="terminal-card-kicker">dmitry@portfolio:~</p>
-                <p class="terminal-card-title">Консоль профиля</p>
-              </div>
-              <span class="terminal-live" id="terminal-status" role="status" aria-live="polite">Ожидает запуска</span>
+          <div class="terminal-launcher" data-reveal>
+            <div class="terminal-launcher-head">
+              <span>Консоль профиля</span>
+              <span>about.txt</span>
             </div>
-            <div class="terminal-screen" id="terminal-screen">
-              <div class="terminal-screen-head">
-                <span>profile.sh</span>
-              </div>
-              <pre class="terminal-output" aria-live="off"><span class="terminal-prompt" aria-hidden="true">$ </span><span id="console-text">Нажми кнопку ниже, чтобы запустить профиль.</span><span class="terminal-cursor" aria-hidden="true">▋</span></pre>
-            </div>
-            <button class="button terminal-launch" id="terminal-launch" type="button" aria-controls="console-text">
-              <span id="terminal-launch-label">Запустить профиль</span><span class="button-arrow" aria-hidden="true">↵</span>
+            <p class="terminal-command"><span class="terminal-prompt">$</span> <span>cat about.txt</span></p>
+            <p class="terminal-instruction">Нажми, чтобы открыть профиль в консоли.</p>
+            <button class="button terminal-trigger" id="terminal-launch" type="button" aria-haspopup="dialog">
+              <span id="terminal-launch-label">Открыть консоль</span><span class="button-arrow" aria-hidden="true">↵</span>
             </button>
-            <span class="terminal-card-foot">При прокрутке текст стирается.</span>
-          </section>
+          </div>
         </div>
       </section>
 
@@ -91,7 +83,7 @@
         <div class="container learning-layout">
           <div class="section-intro" data-reveal>
             <h2 id="about-title">Учусь на практике</h2>
-            <p>Разбираюсь в структуре страниц и проверяю, как они выглядят на разных экранах.</p>
+            <p>Разбираюсь в структуре страниц и проверяю, как сайты ведут себя на разных экранах.</p>
           </div>
           <dl class="learning-list" data-reveal>
             <div class="learning-row">
@@ -113,9 +105,10 @@
       <section class="section work-section" id="work" aria-labelledby="work-title">
         <div class="container work-layout" data-reveal>
           <div class="work-copy">
-            <h2 id="work-title">Пока без проектов</h2>
-            <p>Сейчас учусь и пробую. Когда будет готова работа, добавлю описание и ссылку.</p>
+            <h2 id="work-title">Проекты</h2>
+            <p>Пока без проектов. Когда появится готовая работа, здесь будут её описание и ссылка.</p>
           </div>
+          <p class="work-prompt"><span>$ ls ~/projects</span><br>пока пусто</p>
           <a class="button button-outline" href="https://github.com/atomxdmx" target="_blank" rel="noopener noreferrer">
             <span>Открыть GitHub</span><span class="button-arrow" aria-hidden="true">↗</span>
           </a>
@@ -146,13 +139,26 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <a class="brand footer-brand" href="#top" aria-label="Дмитрий, наверх">
-          <span class="brand-mark" aria-hidden="true">d</span><span class="brand-name">Дмитрий</span>
+          <span class="brand-mark" aria-hidden="true">DM</span><span class="brand-name">Дмитрий</span>
         </a>
         <p>Собираю портфолио шаг за шагом.</p>
         <a class="footer-top" href="#top"><span>Наверх</span><span aria-hidden="true">↑</span></a>
       </div>
     </footer>
-
   </div>
+
+  <dialog class="console-dialog" id="profile-console" aria-labelledby="console-title">
+    <div class="console-window">
+      <div class="console-toolbar">
+        <h2 id="console-title">Профиль Дмитрия</h2>
+        <button class="console-close" id="console-close" type="button" aria-label="Закрыть консоль">×</button>
+      </div>
+      <div class="console-body" id="terminal-screen">
+        <p class="console-path">~/portfolio <span>profile.txt</span></p>
+        <pre class="console-output" aria-live="off"><span class="terminal-prompt" aria-hidden="true">$ </span><span id="console-text"></span><span class="terminal-cursor" aria-hidden="true">▋</span></pre>
+        <p class="console-status" id="terminal-status" role="status" aria-live="polite">Профиль готов к запуску.</p>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
