@@ -49,110 +49,110 @@ if (menu) {
   });
 }
 
-const profileConsole = document.querySelector("#profile-console");
+const terminalCard = document.querySelector(".terminal-card");
 const launchConsole = document.querySelector("#terminal-launch");
-if (profileConsole && launchConsole) {
-  const consoleText = profileConsole.querySelector("#console-text");
-  const consoleClose = profileConsole.querySelector(".console-close");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (terminalCard && launchConsole) {
+  const consoleText = terminalCard.querySelector("#console-text");
+  const terminalScreen = terminalCard.querySelector("#terminal-screen");
+  const terminalStatus = terminalCard.querySelector("#terminal-status");
+  const launchLabel = terminalCard.querySelector("#terminal-launch-label");
+  const idleMessage = "Нажми кнопку ниже, чтобы запустить профиль.";
   const profileScript = [
-    "$ whoami",
-    "Дмитрий — начинающий веб-разработчик",
+    "whoami",
+    "Дмитрий, начинающий веб-разработчик",
     "",
-    "$ cat about.txt",
-    "Учусь создавать красивые и действительно рабочие сайты.",
-    "Изучаю HTML и CSS, проверяю, чтобы страницы были удобны на телефоне.",
+    "cat about.txt",
+    "Учусь создавать красивые и рабочие сайты.",
+    "Изучаю HTML и CSS, проверяю сайты на телефоне.",
     "",
-    "$ ls ~/projects",
-    "Пока пусто — собираю свой первый проект.",
-    "",
-    "$ echo $NEXT",
-    "Больше практики. Больше готовых работ."
+    "ls ~/projects",
+    "Пока нет проектов. Собираю первый."
   ].join("\n");
+  // The user opts into this functional typewriter by pressing the launch button.
+  const TYPE_DELAY = 18;
+  const ERASE_DELAY = 8;
   let typingTimer;
   let erasingTimer;
-  let closingTimer;
-  let isClosing = false;
+  let position = 0;
+  let mode = "idle";
 
-  const clearConsoleTimers = () => {
+  const setMode = (nextMode) => {
+    mode = nextMode;
+    terminalCard.dataset.consoleState = nextMode;
+    terminalScreen.classList.toggle("is-running", nextMode === "typing" || nextMode === "complete");
+    launchLabel.textContent = nextMode === "typing" || nextMode === "complete" ? "Очистить консоль" : nextMode === "erasing" ? "Стираю вывод" : "Запустить профиль";
+    launchConsole.disabled = nextMode === "erasing";
+    terminalStatus.textContent = {
+      idle: "Ожидает запуска",
+      typing: "Печатает",
+      complete: "Профиль загружен",
+      erasing: "Очищает вывод"
+    }[nextMode];
+  };
+
+  const clearTimers = () => {
     window.clearTimeout(typingTimer);
     window.clearTimeout(erasingTimer);
-    window.clearTimeout(closingTimer);
   };
 
-  const typeProfile = () => {
-    let position = 0;
-    const typeNext = () => {
-      if (position >= profileScript.length || isClosing) return;
-      const character = profileScript[position++];
-      consoleText.textContent += character;
-      const delay = character === "\n" ? 110 : character === " " ? 7 : 13;
-      typingTimer = window.setTimeout(typeNext, delay);
-    };
-
-    if (reduceMotion) {
-      consoleText.textContent = profileScript;
-      return;
-    }
-    typeNext();
+  const resetConsole = () => {
+    clearTimers();
+    position = 0;
+    consoleText.textContent = idleMessage;
+    setMode("idle");
   };
 
-  const finishClose = () => {
-    profileConsole.classList.remove("is-visible");
-    closingTimer = window.setTimeout(() => {
-      if (profileConsole.open) profileConsole.close();
-    }, reduceMotion ? 180 : 660);
-  };
+  const eraseConsole = () => {
+    if (mode === "idle" || mode === "erasing") return;
+    clearTimers();
+    setMode("erasing");
 
-  const eraseProfile = () => {
     const eraseNext = () => {
-      const visibleText = consoleText.textContent;
-      if (!visibleText.length) {
-        finishClose();
+      const current = consoleText.textContent;
+      if (current.length === 0) {
+        resetConsole();
         return;
       }
-      consoleText.textContent = visibleText.slice(0, Math.max(0, visibleText.length - 4));
-      erasingTimer = window.setTimeout(eraseNext, reduceMotion ? 0 : 11);
+      consoleText.textContent = current.slice(0, Math.max(0, current.length - 4));
+      erasingTimer = window.setTimeout(eraseNext, ERASE_DELAY);
     };
 
     eraseNext();
   };
 
-  const closeProfileConsole = () => {
-    if (!profileConsole.open || isClosing) return;
-    isClosing = true;
-    window.clearTimeout(typingTimer);
-    consoleClose.disabled = true;
-    eraseProfile();
+  const typeNext = () => {
+    if (mode !== "typing") return;
+    if (position >= profileScript.length) {
+      setMode("complete");
+      return;
+    }
+    const character = profileScript[position++];
+    consoleText.textContent += character;
+    const pause = character === "\n" ? 125 : TYPE_DELAY;
+    typingTimer = window.setTimeout(typeNext, pause);
   };
 
   launchConsole.addEventListener("click", () => {
-    if (profileConsole.open) return;
-    clearConsoleTimers();
-    isClosing = false;
+    if (mode === "typing" || mode === "complete") {
+      eraseConsole();
+      return;
+    }
+    if (mode === "erasing") return;
+    clearTimers();
     consoleText.textContent = "";
-    profileConsole.showModal();
-    window.requestAnimationFrame(() => profileConsole.classList.add("is-visible"));
-    consoleClose.focus({ preventScroll: true });
-    typingTimer = window.setTimeout(typeProfile, reduceMotion ? 0 : 520);
+    position = 0;
+    setMode("typing");
+    typingTimer = window.setTimeout(typeNext, 240);
   });
 
-  consoleClose.addEventListener("click", closeProfileConsole);
-  profileConsole.addEventListener("click", (event) => {
-    if (event.target === profileConsole) closeProfileConsole();
-  });
-  profileConsole.addEventListener("cancel", (event) => {
-    event.preventDefault();
-    closeProfileConsole();
-  });
-  profileConsole.addEventListener("close", () => {
-    clearConsoleTimers();
-    profileConsole.classList.remove("is-visible");
-    consoleText.textContent = "";
-    consoleClose.disabled = false;
-    isClosing = false;
-    launchConsole.focus({ preventScroll: true });
-  });
+  if ("IntersectionObserver" in window) {
+    const terminalObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) eraseConsole();
+      });
+    }, { threshold: 0.08 });
+    terminalObserver.observe(terminalCard);
+  }
 }
 
 const revealItems = document.querySelectorAll("[data-reveal]");

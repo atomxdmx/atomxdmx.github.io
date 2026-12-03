@@ -13,8 +13,8 @@
   <meta property="og:description" content="Учусь создавать понятные и рабочие сайты.">
   <meta property="og:url" content="https://atomxdmx.github.io/">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=7">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="script.js?v=4" defer></script>
   <title>Дмитрий, веб-разработка</title>
 </head>
 <body>
@@ -64,30 +64,25 @@
             <p class="hero-note">Начинающий веб-разработчик</p>
           </div>
 
-          <section class="terminal-card" aria-label="Интерактивное досье разработчика" data-reveal>
+          <section class="terminal-card" aria-label="Интерактивная консоль Дмитрия" data-reveal>
             <div class="terminal-card-head">
-              <span class="terminal-card-mark" aria-hidden="true">⌘</span>
+              <span class="terminal-card-mark" aria-hidden="true">&gt;_</span>
               <div>
-                <p class="terminal-card-kicker">Досье · 001</p>
-                <p class="terminal-card-title">Профиль разработчика</p>
+                <p class="terminal-card-kicker">dmitry@portfolio:~</p>
+                <p class="terminal-card-title">Консоль профиля</p>
               </div>
-              <span class="terminal-live"><i aria-hidden="true"></i> Готов</span>
+              <span class="terminal-live" id="terminal-status" role="status" aria-live="polite">Ожидает запуска</span>
             </div>
-            <div class="terminal-visual" aria-hidden="true">
-              <span class="terminal-orbit terminal-orbit-outer"></span>
-              <span class="terminal-orbit terminal-orbit-inner"></span>
-              <span class="terminal-orbit terminal-orbit-core">DM</span>
-              <span class="terminal-coordinate">55°45' N<br>37°37' E</span>
-              <span class="terminal-grid-label">Atom · 01</span>
+            <div class="terminal-screen" id="terminal-screen">
+              <div class="terminal-screen-head">
+                <span>profile.sh</span>
+              </div>
+              <pre class="terminal-output" aria-live="off"><span class="terminal-prompt" aria-hidden="true">$ </span><span id="console-text">Нажми кнопку ниже, чтобы запустить профиль.</span><span class="terminal-cursor" aria-hidden="true">▋</span></pre>
             </div>
-            <div class="terminal-card-copy">
-              <span class="terminal-command"><i>$</i> open profile.exe</span>
-              <p>Открой терминал и посмотри, чему я сейчас учусь.</p>
-            </div>
-            <button class="button terminal-launch" id="terminal-launch" type="button" aria-haspopup="dialog" aria-controls="profile-console">
-              <span>Запустить консоль</span><span class="button-arrow" aria-hidden="true">↗</span>
+            <button class="button terminal-launch" id="terminal-launch" type="button" aria-controls="console-text">
+              <span id="terminal-launch-label">Запустить профиль</span><span class="button-arrow" aria-hidden="true">↵</span>
             </button>
-            <span class="terminal-card-foot">Нажми, чтобы открыть профиль</span>
+            <span class="terminal-card-foot">При прокрутке текст стирается.</span>
           </section>
         </div>
       </section>
@@ -158,34 +153,6 @@
       </div>
     </footer>
 
-    <dialog class="profile-console" id="profile-console" aria-labelledby="console-title" aria-describedby="console-description">
-      <div class="console-frame">
-        <div class="console-header">
-          <span class="console-brand-mark" aria-hidden="true">&gt;_</span>
-          <span class="console-filename">profile://dmitry</span>
-          <button class="console-close" type="button" aria-label="Закрыть консоль"><span aria-hidden="true">×</span></button>
-        </div>
-        <div class="console-body">
-          <div class="console-meta">
-            <span>Сеанс · 001</span>
-            <span class="console-online"><i aria-hidden="true"></i> В сети</span>
-          </div>
-          <div class="console-intro">
-            <h2 id="console-title">Дмитрий.</h2>
-            <span class="console-eyebrow">Начинающий веб-разработчик</span>
-            <p>Не готовое резюме. Просто мой путь в веб-разработке, сейчас.</p>
-          </div>
-          <div class="console-output-wrap">
-            <div class="console-output-label"><span>Записи сеанса</span><span>ru · UTF-8</span></div>
-            <pre class="console-output" aria-live="off"><span id="console-text"></span><span class="console-cursor" aria-hidden="true">▋</span></pre>
-          </div>
-        </div>
-        <div class="console-statusbar">
-          <span>profile.exe</span><span><i>Esc или ×</i> · закрыть</span>
-        </div>
-      </div>
-      <p class="visually-hidden" id="console-description">Здесь Дмитрий рассказывает о своём обучении, интересе к разметке и стилям сайтов и первых проектах.</p>
-    </dialog>
   </div>
 </body>
 </html>
