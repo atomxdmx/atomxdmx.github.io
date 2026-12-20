@@ -1,4 +1,4 @@
-import * as THREE from './three.module.js';
+import * as THREE from './three.module.js?v=complete';
 
 (() => {
   const $ = (s) => document.querySelector(s);
