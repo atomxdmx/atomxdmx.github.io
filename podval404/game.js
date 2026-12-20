@@ -40,12 +40,16 @@
     return Array.from({ length: 8 }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join('');
   }
   function makePlayer(id, name, index) {
-    return { id, name: cleanName(name), chips: 1000, x: index ? 635 : 205, y: 205, hp: 100, wins: 0, color: colors[index], online: true, input: { x: 0, y: 0 }, canPunchAt: 0, downUntil: 0, lastTick: Date.now() };
+    return { id, name: cleanName(name), chips: 1000, x: index ? 635 : 205, y: 205, hp: 100, wins: 0, color: colors[index], online: true, input: { x: 0, y: 0 }, canPunchAt: 0, downUntil: 0, lastTick: Date.now(), lastSeen: Date.now() };
   }
   function makeState(code, name) {
     return { code, players: [makePlayer('host', name, 0)], battle: null, feed: [{ id: `${Date.now()}-start`, message: `${cleanName(name)} занял угол ринга`, kind: 'good', at: Date.now() }], show: null };
   }
-  function getPlayer(id = session?.playerId) { return roomState?.players.find((player) => player.id === id); }
+  function getPlayer(id = session?.playerId) {
+    const player = roomState?.players.find((item) => item.id === id);
+    if (player) player.lastSeen = Date.now();
+    return player;
+  }
   function addNote(message, kind = 'plain') {
     roomState.feed.push({ id: `${Date.now()}-${Math.random()}`, message: String(message).slice(0, 120), kind, at: Date.now() });
     if (roomState.feed.length > 12) roomState.feed.shift();
@@ -122,8 +126,9 @@
   }
   function acceptGuest(incoming) {
     if (connection?.open) {
-      incoming.close();
-      return;
+      const currentGuest = roomState?.players.find((player) => player.id === 'guest');
+      if (currentGuest?.online && Date.now() - currentGuest.lastSeen < 4500) { incoming.close(); return; }
+      try { connection.close(); } catch { }
     }
     connection = incoming;
     incoming.on('data', (message) => receiveHostMessage(message));
@@ -131,7 +136,7 @@
     incoming.on('close', () => {
       if (connection !== incoming || !roomState) return;
       const guest = getPlayer('guest');
-      if (guest) { guest.online = false; guest.input = { x: 0, y: 0 }; addNote(`${guest.name} потерял связь`, 'plain'); }
+      if (guest?.online) { guest.online = false; guest.input = { x: 0, y: 0 }; addNote(`${guest.name} потерял связь`, 'plain'); }
       broadcastState();
     });
     incoming.on('error', () => showToast('Связь с другом оборвалась.', true));
@@ -174,12 +179,14 @@
       let guest = getPlayer('guest');
       if (!guest) { guest = makePlayer('guest', message.name, 1); roomState.players.push(guest); }
       else { guest.name = cleanName(message.name); guest.online = true; guest.input = { x: 0, y: 0 }; }
+      if (guest) guest.lastSeen = Date.now();
       addNote(`${guest.name} вышел на арену`, 'good');
       connection.send({ type: 'welcome', state: snapshot() });
       broadcastState();
     } else if (message.type === 'input') {
       const guest = getPlayer('guest');
       if (guest) guest.input = { x: clamp(message.x, -1, 1), y: clamp(message.y, -1, 1) };
+      if (guest) guest.lastSeen = Date.now();
     } else if (message.type === 'request' && typeof message.requestId === 'string') {
       try {
         const result = dispatchAction('guest', message.route, message.body || {});
@@ -211,6 +218,13 @@
     stateTimer = setInterval(() => {
       if (session?.role !== 'host' || !roomState) return;
       const now = Date.now();
+      const guest = roomState.players.find((player) => player.id === 'guest');
+      if (guest?.online && now - guest.lastSeen > 4000) {
+        guest.online = false;
+        guest.input = { x: 0, y: 0 };
+        addNote(`${guest.name} потерял связь`, 'plain');
+        if (connection?.open) { try { connection.close(); } catch { } }
+      }
       for (const player of roomState.players) {
         const dt = Math.min(.12, Math.max(.02, (now - (player.lastTick || now - 50)) / 1000));
         player.lastTick = now;
